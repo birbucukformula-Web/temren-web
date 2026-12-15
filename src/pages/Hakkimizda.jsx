@@ -29,7 +29,7 @@ export default function Hakkimizda() {
             <div className="red-line" />
             <h2>Bir Hayalin<br /><span className="text-red">Gerçeğe Dönüşü</span></h2>
             <p className="mt-24 text-secondary" style={{ lineHeight: '1.9' }}>
-              1.5 Adana Formula Student, 2023 yılında Çukurova Üniversitesi bünyesinde, elektrikli araç teknolojileri ve yüksek performanslı mühendislik çözümleri üretmek amacıyla kurulmuştur. Adana'nın teknoloji ve inovasyon odağındaki en güçlü topluluklarından biri olan ve bünyesinde 10'dan fazla profesyonel ekibi barındıran "1.5 Adana Teknoloji" ailesinin bir parçasıyız.
+              1.5 Adana Temren, 2023 yılında Çukurova Üniversitesi bünyesinde 1.5 Adana Formula Student adıyla, elektrikli araç teknolojileri ve yüksek performanslı mühendislik çözümleri üretmek amacıyla kurulmuştur. 2026–2027 sezonu itibarıyla artık yalnızca bir Formula Student takımı değil; vizyonunda Formula Student’ın da güçlü bir yeri olan bir motorsporları takımı olarak 1.5 Adana Temren kimliğiyle yolumuza devam ediyoruz. Adana'nın teknoloji ve inovasyon odağındaki en güçlü topluluklarından biri olan ve bünyesinde 10'dan fazla profesyonel ekibi barındıran "1.5 Adana Teknoloji" ailesinin bir parçasıyız.
             </p>
             <p className="mt-16 text-secondary" style={{ lineHeight: '1.9' }}>
               Genç, dinamik ve disiplinler arası bir ekiple; sadece bir yarış aracı inşa etmiyor, aynı zamanda geleceğin mobilite çözümlerine yön verecek bir mühendislik kültürü oluşturuyoruz.
@@ -42,8 +42,8 @@ export default function Hakkimizda() {
           </div>
           <div className="story-img reveal reveal-delay-2">
             <img
-              src={`${base}images/hakkimizda-images/biz-kimiz.JPG`}
-              alt="Takım çalışma anı"
+              src={`${base}images/2025-2026/galeri/fs26/galeri-gorsel-fst3.jpg`}
+              alt="1.5 Adana Temren takımı"
               onError={e => { e.target.parentElement.classList.add('img-placeholder') }}
             />
             <div className="img-bracket img-bracket-tl" />
@@ -82,7 +82,7 @@ export default function Hakkimizda() {
           <div className="workshop-grid mt-32">
             <div className="workshop-img-wrapper reveal">
               <img
-                src={`${base}images/atolye.jpeg`}
+                src={`${base}images/2025-2026/gorsel/atolye.jpeg`}
                 alt="Atölyemiz"
                 className="workshop-main-img"
               />

@@ -49,7 +49,7 @@ export default function FormulaStudent() {
             {/* SAĞ: GÖRSEL */}
             <div className="fs-info-img-box reveal reveal-delay-1">
               <img 
-                src={`${import.meta.env.BASE_URL}images/formula_students.jpg`} 
+                src={`${import.meta.env.BASE_URL}images/2024-2025/galeri/fs25-2/formula_students.jpg`} 
                 alt="Formula Student Takımı" 
                 className="fs-info-img"
               />
@@ -68,7 +68,7 @@ export default function FormulaStudent() {
           {/* STATİK ETAPLAR */}
           <div className="stage-category reveal">
             <h3 className="category-title">Statik Etaplar <span className="text-secondary" style={{fontSize: '18px'}}>(~325 Puan)</span></h3>
-            <div class="stages-grid mt-24">
+            <div className="stages-grid mt-24">
               {staticStages.map((stage, i) => (
                 <div key={i} className="stage-card card">
                   <div className="stage-score">{stage.score} <span>PT</span></div>
@@ -83,7 +83,7 @@ export default function FormulaStudent() {
           {/* DİNAMİK ETAPLAR */}
           <div className="stage-category mt-64 reveal">
             <h3 className="category-title">Dinamik Etaplar <span className="text-secondary" style={{fontSize: '18px'}}>(~675 Puan)</span></h3>
-            <div class="stages-grid mt-24">
+            <div className="stages-grid mt-24">
               {dynamicStages.map((stage, i) => (
                 <div key={i} className="stage-card card">
                   <div className="stage-score">{stage.score} <span>PT</span></div>

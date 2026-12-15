@@ -9,10 +9,10 @@ const base = import.meta.env.BASE_URL
 
 // ─── SOSYAL MEDYA LİNKLERİ ───────────────────────────────────────────────────
 const socials = [
-  { name: 'Instagram', href: 'https://www.instagram.com/1.5adanaformula/',          icon: `${base}images/Instagram_icon.png` },
-  { name: 'LinkedIn',  href: 'https://www.linkedin.com/company/birbucukadanaformula/', icon: `${base}images/Linkedin_icon.png`  },
-  { name: 'YouTube',   href: 'https://www.youtube.com/@1.5adanaformula',             icon: `${base}images/Youtube_icon.png`   },
-  { name: 'TikTok',    href: 'https://www.tiktok.com/@1.5adanaformula',               icon: `${base}images/tiktok-icon.png`    },
+  { name: 'Instagram', href: 'https://www.instagram.com/1.5adanatemren/',             icon: `${base}images/2025-2026/gorsel/Instagram_icon.png` },
+  { name: 'LinkedIn',  href: 'https://www.linkedin.com/company/birbucukadanatemren',  icon: `${base}images/2025-2026/gorsel/Linkedin_icon.png`  },
+  { name: 'YouTube',   href: 'https://www.youtube.com/@1.5adanaformula',              icon: `${base}images/2025-2026/gorsel/Youtube_icon.png`   },
+  { name: 'TikTok',    href: 'https://www.tiktok.com/@1.5adanaformula',               icon: `${base}images/2025-2026/gorsel/tiktok-icon.png`    },
 ]
 
 // ─── HIZLI SAYFALAR ──────────────────────────────────────────────────────────
@@ -40,18 +40,18 @@ export default function Footer() {
   const currentPages = isEnglish ? pagesEN : pagesTR;
 
   return (
-    <footer className="footer">
+    <footer className="footer" id="site-footer">
       <div className="container footer-grid">
 
         {/* ── MARKA / LOGO ────────────────────────────────────────────────── */}
         <div className="footer-brand">
           <img
-            src={`${base}images/kırmızı_beyaz.png`}
-            alt="Team Logo"
-            style={{ height: '80px', width: 'auto', marginBottom: '16px' }}
+            src={`${base}images/2026-2027/logolar/1.5%20ADANA%20TEMREN%20TAKIMINDA%20-%201.png`}
+            alt="1.5 Adana Temren"
+            style={{ height: '64px', width: 'auto', marginBottom: '16px' }}
           />
           <p className="footer-tagline">
-            {isEnglish ? "Çukurova's Formula Student Team" : "Çukurova'nın Formula Student Takımı"}
+            {isEnglish ? "Çukurova's Motorsports & Formula Student Team" : "Çukurova'nın Motorsporları ve Formula Student Takımı"}
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export default function Footer() {
               </Link>
             </li>
             <li className="footer-mail">
-              <a href="mailto:info@birbucukadanaformula.com">info@birbucukadanaformula.com</a>
+              <a href="mailto:info@birbucukadanatemren.com">info@birbucukadanatemren.com</a>
             </li>
           </ul>
           
@@ -96,7 +96,7 @@ export default function Footer() {
 
       <div className="footer-bottom container">
         <p>
-          {isEnglish ? "© 2026 1.5 Adana Formula Student. All rights reserved." : "© 2026 1.5 Adana Formula Student. Tüm hakları saklıdır."}
+          {isEnglish ? "© 2026–2027 1.5 Adana Temren. All rights reserved." : "© 2026–2027 1.5 Adana Temren. Tüm hakları saklıdır."}
         </p>
       </div>
     </footer>

@@ -1,6 +1,15 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import './Araclarimiz.css'
 
 const base = import.meta.env.BASE_URL
+
+const gallery2026 = [
+  { src: 'images/2025-2026/2025-arac-images/araba-yan.jpeg', label: 'Yan Profil', contain: false },
+  { src: 'images/2025-2026/2025-arac-images/araba-egimli.jpeg', label: '3/4 Açı', contain: false },
+  { src: 'images/2025-2026/2025-arac-images/araba-on.png', label: 'Ön Görünüm', contain: true },
+  { src: 'images/2025-2026/2025-arac-images/araba-on-1.png', label: 'Ön Kanat & Burun', contain: true },
+]
 
 // ─── TEKNİK VERİLER ──────────────────────────────────────────────────────────
 const specs2026 = [
@@ -13,74 +22,66 @@ const specs2026 = [
 ]
 
 export default function Arac2026() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activePhoto = gallery2026[activeIndex]
+
   return (
     <div style={{ paddingTop: '80px' }}>
       <section className="season-section">
         <div className="container">
+          <Link to="/araclarimiz" className="season-back-link">← ARAÇLARIMIZA DÖN</Link>
+
           <div className="season-title-box reveal">
+            <p className="section-label">// 2025–2026 SEZONU · METAMORFOZ</p>
             <h2>BAF02-<span className="text-red">METAMORF</span></h2>
+            <p className="season-subtitle-tag">E01 · 1.5 ADANA FORMULA STUDENT</p>
           </div>
-          
-<div className="season-main-img is-assembly-placeholder reveal">
-  <div className="assembly-container">
-    
-    {/* OYUNDAKİ ARAÇLA BİREBİR AYNI ÇİZGİLERE SAHİP BİRLEŞEN SVG */}
-    <div className="assembly-car-wrapper">
-      <svg viewBox="0 0 100 36" fill="currentColor" className="f1-assembly-svg">
-        
-        {/* PARÇA 1: SOLDAN GELEN ARKA KANAT (Oyun ile Birebir Aynı) */}
-        <g className="part-back">
-          <path d="M 4 8 L 18 8 L 15 22 L 4 22 Z" />
-          <path d="M 2 8 L 18 8" stroke="currentColor" strokeWidth="2" />
-        </g>
 
-        {/* PARÇA 2: YUKARIDAN GELEN ŞASİ, KOKPİT VE HALO (Oyun ile Birebir Aynı) */}
-        <g className="part-body">
-          <path d="M 12 22 L 20 18 L 38 17 C 42 12, 52 12, 56 17 L 72 20 L 92 26 L 98 28 L 98 30 L 88 30 L 76 29 L 58 28 L 22 28 Z" />
-          <path d="M 46 17 C 48 14, 54 14, 57 17 Z" fill="#0d0d0d" />
-          <circle cx="49" cy="15.5" r="1.8" />
-        </g>
+          <div className="season-main-img reveal reveal-delay-1">
+            <img
+              src={`${base}${activePhoto.src}`}
+              alt={`BAF02-METAMORF — ${activePhoto.label}`}
+              className={activePhoto.contain ? 'is-contain' : ''}
+            />
+          </div>
 
-        {/* PARÇA 3: SAĞDAN GELEN ÖN KANAT VE BURUN (Oyun ile Birebir Aynı) */}
-        <g className="part-front">
-          <path d="M 88 30 L 98 30 L 96 25 L 88 28 Z" />
-          <path d="M 88 31 L 100 31" stroke="currentColor" strokeWidth="1.5" />
-        </g>
+          <div className="vehicle-thumbs reveal reveal-delay-1">
+            {gallery2026.map((photo, idx) => (
+              <button
+                key={photo.src}
+                type="button"
+                className={`vehicle-thumb-btn ${idx === activeIndex ? 'active' : ''}`}
+                onClick={() => setActiveIndex(idx)}
+              >
+                <img
+                  src={`${base}${photo.src}`}
+                  alt={photo.label}
+                  className={photo.contain ? 'is-contain' : ''}
+                />
+                <span className="vehicle-thumb-label">{photo.label}</span>
+              </button>
+            ))}
+          </div>
 
-        {/* PARÇA 4: AŞAĞIDAN GELEN TEKERLEKLER (Siyah Çeperli - Oyun ile Birebir Aynı) */}
-        <g className="part-wheels">
-          <circle cx="26" cy="28" r="7.5" fill="currentColor" stroke="#0d0d0d" strokeWidth="1" />
-          <circle cx="26" cy="28" r="3" fill="#0d0d0d" />
-          <circle cx="78" cy="28" r="7.5" fill="currentColor" stroke="#0d0d0d" strokeWidth="1" />
-          <circle cx="78" cy="28" r="3" fill="#0d0d0d" />
-        </g>
-
-      </svg>
-    </div>
-
-    {/* METİN ALANI */}
-    <span className="assembly-tag">// ÜRETİM AŞAMASINDA</span>
-    <h3 className="assembly-title">YAKINDA GELECEK</h3>
-    <p className="assembly-desc">2025-2026 Sezonu Aracı Montaj Aşamalarında</p>
-
-  </div>
-</div>
-
-          <div className="season-intro-text mt-32 reveal reveal-delay-2 text-secondary" style={{ maxWidth: '800px' }}>
-            <h3 className="text-white mb-16" style={{ fontSize: '1.5rem', letterSpacing: '1px' }}>EVRİM GEÇİRİYORUZ: DAHA HAFİF, DAHA GÜÇLÜ, DAHA AGRESİF</h3>
-            <p style={{ lineHeight: '1.8' }}>
-              İlk aracımızda asfalta imzamızı atmıştık, şimdi ise o asfaltın kurallarını yeniden yazmaya geliyoruz. Atölyeden yükselen her metal sesi ve çakılan her kaynak kıvılcımı, çok daha hızlı bir geleceğin habercisi. 1.5 Adana Formula Student ekibi olarak geçmişten aldığımız tüm tecrübeyi ve verileri, 2025-2026 sezonu aracımızda saf hıza dönüştürüyoruz. Şu an montaj hattında milim milim yükselen bu yeni tasarım, üniversitemizin mühendislik vizyonunun ulaştığı en keskin nokta olmak için gün sayıyor.
+          <div className="season-intro-text mt-32 reveal reveal-delay-2 text-secondary" style={{ maxWidth: '820px' }}>
+            <h3 className="text-white" style={{ fontSize: '1.5rem', letterSpacing: '1px', marginBottom: '16px' }}>
+              DÖNÜŞÜMÜN SİMGESİ: DAHA HAFİF, DAHA GÜÇLÜ, DAHA AGRESİF
+            </h3>
+            <p style={{ lineHeight: '1.85' }}>
+              BAF01-Koza ile asfalta ilk imzamızı atmıştık; <strong>BAF02-Metamorf</strong> ile o adımı büyük bir dönüşüme taşıdık. Metamorfoz sezonu bizim için yalnızca bir araç üretmek değil; mühendislik kültürümüzü, organizasyonumuzu ve geleceğe bakışımızı baştan kurmak anlamına geldi. 2025–2026 sezonunda E01 numarasıyla piste çıkan BAF02-Metamorf, 1.5 Adana Temren’e giden yeni çağın temel taşı oldu.
             </p>
           </div>
 
           <div className="season-specs mt-48">
             <p className="section-label reveal">// TEKNİK ÖZELLİKLER</p>
             <div className="red-line reveal" />
-            
-            <div className="specs-intro-text mt-32 mb-32 reveal reveal-delay-1 text-secondary" style={{ maxWidth: '800px' }}>
-              <h3 className="text-white mb-16" style={{ fontSize: '1.5rem', letterSpacing: '1px' }}>MÜHENDİSLİĞİN LİMİTLERİNDE: 3.9 SANİYELİK İDDİA</h3>
-              <p style={{ lineHeight: '1.8' }}>
-                İkinci aracımızı kurgularken masadaki tek hedefimiz limitleri aşmaktı. Şasi geometrimizi baştan aşağı optimize ederek toplam ağırlığımızı ~230 kg bandına çektik ve güç ünitemizi 80 kW'a yükselttik. 1530 mm'lik tekerlek tabanıyla viraj kararlılığını maksimuma çıkaran bu yenilenmiş çelik boru kafes mimarisi, 0'dan 100 kilometre hıza sadece 3.9 saniyede ulaşmayı hedefliyor. Bu rakamlar kağıt üzerinde birer hedeften ibaret değil; pistteki rakiplerimize meydan okuyan yeni karakterimizin matematiksel ispatıdır.
+
+            <div className="specs-intro-text mt-32 reveal reveal-delay-1 text-secondary" style={{ maxWidth: '820px', marginBottom: '32px' }}>
+              <h3 className="text-white" style={{ fontSize: '1.5rem', letterSpacing: '1px', marginBottom: '16px' }}>
+                MÜHENDİSLİĞİN LİMİTLERİNDE: 3.9 SANİYELİK İDDİA
+              </h3>
+              <p style={{ lineHeight: '1.85' }}>
+                İkinci aracımızı kurgularken masadaki tek hedefimiz limitleri aşmaktı. Şasi geometrimizi baştan aşağı optimize ederek toplam ağırlığımızı ~230 kg bandına çektik ve güç ünitemizi 80 kW’a yükselttik. 1530 mm’lik tekerlek tabanıyla viraj kararlılığını maksimuma çıkaran yenilenmiş çelik boru kafes mimarisi ve aerodinamik paketiyle 0’dan 100 km/s hıza 3.9 saniye hedefiyle geliştirildi.
               </p>
             </div>
             <div className="specs-grid reveal reveal-delay-1">
@@ -92,7 +93,6 @@ export default function Arac2026() {
               ))}
             </div>
           </div>
-
         </div>
       </section>
     </div>

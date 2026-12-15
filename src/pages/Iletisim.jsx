@@ -1,11 +1,10 @@
 import './Iletisim.css'
 
-/* EDIT: Sosyal medya linklerini doldur */
 const socials = [
   {
     name: 'Instagram',
-    handle: '@1.5adanaformula',
-    href: 'https://www.instagram.com/1.5adanaformula/',
+    handle: '@1.5adanatemren',
+    href: 'https://www.instagram.com/1.5adanatemren/',
     color: '#E1306C',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
@@ -15,8 +14,8 @@ const socials = [
   },
   {
     name: 'LinkedIn',
-    handle: '1.5 Adana Formula Student', /* EDIT */
-    href: 'https://www.linkedin.com/company/birbucukadanaformula/',
+    handle: '1.5 Adana Temren',
+    href: 'https://www.linkedin.com/company/birbucukadanatemren',
     color: '#0077B5',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
@@ -26,8 +25,8 @@ const socials = [
   },
   {
     name: 'YouTube',
-    handle: '1.5 Adana Formula Student', /* EDIT */
-    href: '#', /* EDIT: YouTube URL */
+    handle: '@1.5adanaformula',
+    href: 'https://www.youtube.com/@1.5adanaformula',
     color: '#FF0000',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">
@@ -37,8 +36,8 @@ const socials = [
   },
   {
     name: 'E-posta',
-    handle: 'info@birbucukadanaformula.com',
-    href: 'mailto:info@birbucukadanaformula.com',
+    handle: 'info@birbucukadanatemren.com',
+    href: 'mailto:info@birbucukadanatemren.com',
     color: '#E8000D',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40">

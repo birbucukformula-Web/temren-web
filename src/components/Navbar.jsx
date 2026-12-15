@@ -77,7 +77,7 @@ export default function Navbar() {
 
           {/* Logo */}
           <NavLink to="/" className="nav-logo" onClick={close}>
-            <img src={`${base}images/kırmızı_beyaz.png`} alt="1.5 Adana Formula Student" style={{ height: '60px', width: 'auto' }} />
+            <img src={`${base}images/2026-2027/logolar/TEMREN%20-%201.png`} alt="1.5 Adana Temren" style={{ height: '60px', width: 'auto' }} />
           </NavLink>
 
           {/* Masaüstü navigasyon linkleri */}
@@ -123,7 +123,7 @@ export default function Navbar() {
                 borderRadius: '5px',
                 overflow: 'hidden',
                 cursor: 'pointer',
-                fontFamily: 'var(--font-main)',
+                fontFamily: 'var(--font-display)',
                 fontWeight: 'bold',
                 fontSize: '0.9rem',
                 backgroundColor: '#000'

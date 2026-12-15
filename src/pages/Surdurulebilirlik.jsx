@@ -57,7 +57,7 @@ export default function Surdurulebilirlik() {
             {/* SOL: KİTAP KAPAĞI */}
             <div className="handbook-img-box">
               <img 
-                src={`${base}images/el_kitabi_kapak.png`} 
+                src={`${base}images/2025-2026/gorsel/el_kitabi_kapak.png`} 
                 alt="Geri Dönüşüm El Kitabı Kapağı" 
                 className="handbook-img"
               />

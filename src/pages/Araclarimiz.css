@@ -4,7 +4,7 @@
 
 /* ── HEADER BÖLÜMÜ ───────────────────────────────────────────────────────── */
 .araclar-header-section {
-  padding: 120px 0 80px 0;
+  padding: 150px 0 100px 0;
   background: var(--bg);
   text-align: center;
   display: flex;
@@ -12,9 +12,169 @@
   align-items: center;
 }
 
+.araclar-header-section .red-line {
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .araclar-header-section .text-secondary {
   margin-left: auto;
   margin-right: auto;
+}
+
+.araclar-manifesto {
+  max-width: 780px;
+  margin: 24px auto 0;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+/* ── 3 SEZON ARAÇ KARTLARI VİTRİNİ ───────────────────────────────────────── */
+.araclar-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 56px;
+  text-align: left;
+}
+
+.arac-showcase-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.arac-showcase-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 40px rgba(232, 0, 13, 0.16);
+}
+
+.arac-showcase-card--featured {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px rgba(232, 0, 13, 0.12);
+}
+
+.arac-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: radial-gradient(circle at center, #1d1414 0%, #0a0a0a 100%);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arac-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.arac-showcase-card:hover .arac-card-media img {
+  transform: scale(1.05);
+}
+
+.arac-card-coming {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(232, 0, 13, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 0, 13, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.arac-card-coming-svg {
+  width: 104px;
+  height: auto;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.arac-card-coming span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.arac-season-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(10, 10, 10, 0.85);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.arac-season-badge--new {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.arac-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.arac-card-era {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.arac-card-body h3 {
+  font-size: 28px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.arac-card-body p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.arac-card-cta {
+  display: inline-block;
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.arac-showcase-card:hover .arac-card-cta {
+  transform: translateX(4px);
 }
 
 .araclar-nav {
@@ -33,25 +193,52 @@
 
 /* ── SEZON BÖLÜMÜ ────────────────────────────────────────────────────────── */
 .season-section {
-  padding: 80px 0;
+  padding: 80px 0 110px;
   border-top: 1px solid var(--border);
 }
 
+.season-back-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  transition: color 0.2s ease;
+}
+
+.season-back-link:hover {
+  color: var(--accent);
+}
+
 .season-title-box {
-  margin-bottom: 40px;
+  margin-bottom: 36px;
 }
 
 .season-title-box h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
   line-height: 1;
+}
+
+.season-subtitle-tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: 12px;
 }
 
 .season-main-img {
   width: 100%;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  background: var(--surface);
+  background: radial-gradient(circle at center, #1b1212 0%, #0b0b0b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .season-main-img img {
@@ -62,12 +249,84 @@
   display: block;
 }
 
+.season-main-img img.is-contain {
+  height: 540px;
+  object-fit: contain;
+  padding: 20px;
+}
+
+/* ── ARAÇ ÇOK AÇILI GALERİ THUMBNAİLLERİ ─────────────────────────────────── */
+.vehicle-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.vehicle-thumbs--2 {
+  grid-template-columns: repeat(2, minmax(0, 240px));
+}
+
+.vehicle-thumb-btn {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1b1212 0%, #0a0a0a 100%);
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  text-align: left;
+}
+
+.vehicle-thumb-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.vehicle-thumb-btn.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(232, 0, 13, 0.28);
+}
+
+.vehicle-thumb-btn img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.vehicle-thumb-btn img.is-contain {
+  object-fit: contain;
+  padding: 8px;
+}
+
+.vehicle-thumb-label {
+  display: block;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.vehicle-thumb-btn.active .vehicle-thumb-label {
+  color: var(--text-primary);
+}
+
 /* ── TEKNİK ÖZELLİKLER ───────────────────────────────────────────────────── */
 .specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-top: 24px;
+}
+
+.specs-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .spec-item {
@@ -93,6 +352,32 @@
   color: var(--text-primary);
 }
 
+/* ── TUĞRUL KUŞU BİLGİ NOTU ──────────────────────────────────────────────── */
+.tugrul-myth-note {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: rgba(232, 0, 13, 0.06);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  max-width: 800px;
+}
+
+.tugrul-myth-note-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.tugrul-myth-note p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
 /* ── YAPIM AŞAMASI (4 FOTOĞRAF YAN YANA) ─────────────────────────────────── */
 .season-build {
   margin-top: 48px;
@@ -100,7 +385,6 @@
 
 .build-grid {
   display: grid;
-  /* Tam 4 sütun (yan yana 4 fotoğraf) */
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   margin-top: 24px;
@@ -113,7 +397,7 @@
 
 .build-item img {
   width: 100%;
-  aspect-ratio: 4/3; /* Fotoğrafları 4:3 oranında standartlaştırır */
+  aspect-ratio: 4/3;
   object-fit: cover;
   display: block;
   border: 1px solid var(--border);
@@ -130,7 +414,6 @@
   text-align: center;
 }
 
-/* Yapım Aşaması Placeholder (Eklenecek Kutuları) */
 .build-placeholder-box {
   width: 100%;
   aspect-ratio: 4/3;
@@ -160,53 +443,19 @@
   line-height: 1.4;
 }
 
-/* ── RESPONSİVE (MOBİL UYUM) ─────────────────────────────────────────────── */
-
-/* Tablet boyutları (900px ve altı) */
-@media (max-width: 900px) {
-  .specs-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 sütun */
-  }
-  
-  .build-grid {
-    grid-template-columns: repeat(2, 1fr); /* Tablette 4 fotoğraf 2'şerli alt alta */
-  }
-}
-
-/* Telefon boyutları (600px ve altı) */
-@media (max-width: 600px) {
-  .specs-grid {
-    grid-template-columns: 1fr; /* 1 sütun */
-  }
-  
-  .build-grid {
-    grid-template-columns: 1fr; /* Mobilde hepsi tek tek alt alta */
-  }
-  
-  .araclar-nav {
-    flex-direction: column;
-    width: 100%;
-  }
-  
-  .araclar-nav a {
-    width: 100%;
-  }
-}
-
 /* --- SADE VE AKICI MONTAJ (BİRLEŞEN) F1 ARACI STİLLERİ --- */
 .season-main-img.is-assembly-placeholder {
   position: relative;
   width: 100%;
-  min-height: 380px;
+  min-height: 400px;
   background: #0a0a0a;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   display: flex !important;
   align-items: center;
   justify-content: center;
-  /* Teknik kareli ızgara deseni */
-  background-image: 
+  background-image:
     linear-gradient(rgba(227, 6, 19, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(227, 6, 19, 0.04) 1px, transparent 1px);
   background-size: 28px 28px;
@@ -218,22 +467,21 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 40px 20px;
+  padding: 48px 24px;
   z-index: 2;
   width: 100%;
 }
 
 .assembly-car-wrapper {
   position: relative;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
-/* F1 Aracı - Oyundakiyle Aynı Boyut ve SIFIR GÖLGE */
 .f1-assembly-svg {
-  width: 140px;
+  width: 150px;
   height: auto;
   color: var(--accent);
-  filter: none !important; /* Gölge tamamen kaldırıldı */
+  filter: none !important;
 }
 
 /* ── PARÇA BİRLEŞME ANİMASYONLARI (6 Saniye Döngü) ── */
@@ -272,7 +520,7 @@
   font-size: 12px;
   color: var(--accent);
   letter-spacing: 2px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .assembly-title {
@@ -281,7 +529,7 @@
   font-weight: 900;
   letter-spacing: 3px;
   color: var(--text-primary);
-  margin-bottom: 6px;
+  margin-bottom: 10px;
   text-transform: uppercase;
 }
 
@@ -290,8 +538,10 @@
   font-size: 13px;
   color: var(--text-secondary);
   letter-spacing: 1px;
+  max-width: 560px;
 }
-/* �� G�RSEL ZENG�NL�K ���N MET�N KUTULARI (GLASSMORPHISM) �� */
+
+/* ── GÖRSEL ZENGİNLİK İÇİN METİN KUTULARI (GLASSMORPHISM) ── */
 .glass-text-box {
   background: linear-gradient(135deg, rgba(227, 6, 19, 0.08) 0%, rgba(227, 6, 19, 0.02) 100%);
   border: 1px solid rgba(227, 6, 19, 0.2);
@@ -301,14 +551,57 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(227, 6, 19, 0.02);
-  margin-left: auto;
-  margin-right: auto;
   text-align: left;
 }
 
-@media (max-width: 600px) {
-  .glass-text-box {
-    padding: 24px;
+/* ── RESPONSİVE (MOBİL UYUM) ─────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .araclar-cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .specs-grid,
+  .specs-grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .build-grid,
+  .vehicle-thumbs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .season-main-img img.is-contain {
+    height: 380px;
   }
 }
 
+@media (max-width: 600px) {
+  .specs-grid,
+  .specs-grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .build-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .araclar-nav {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .araclar-nav a {
+    width: 100%;
+  }
+
+  .glass-text-box {
+    padding: 24px;
+  }
+
+  .season-main-img img.is-contain {
+    height: 280px;
+  }
+}

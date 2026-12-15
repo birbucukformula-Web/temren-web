@@ -1,219 +1,810 @@
-/* HERO */
-.hero {
-  position: relative;
-  height: 100vh;
-  min-height: 600px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--bg);
+/* ==========================================================================
+   1.5 ADANA TEMREN — SCOPED 3D SCROLL-DRIVEN HOMEPAGE STYLES
+   Preserves site-wide Montserrat + Plus Jakarta Sans typography & Navbar/Footer
+   ========================================================================== */
+
+/* Hide native browser scrollbar ONLY while on the Home 3D route */
+html.home-3d-active {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.hero-lines {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
+html.home-3d-active::-webkit-scrollbar,
+html.home-3d-active body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
-.hero-line {
+
+.home-3d-root {
+  position: relative;
+}
+
+/* ==========================================================================
+   CUSTOM RIGHT-EDGE FORMULA CAR SCROLLBAR WITH GLOWING RED TRAIL
+   ========================================================================== */
+.home-3d-root .formula-scrollbar {
+  position: fixed;
+  top: 78px;
+  bottom: 18px;
+  right: 8px;
+  width: 30px;
+  z-index: 180;
+  display: flex;
+  justify-content: center;
+  user-select: none;
+  cursor: pointer;
+}
+
+.home-3d-root .fscroll-track {
+  position: relative;
+  width: 14px;
+  height: 100%;
+  background: rgba(12, 12, 16, 0.78);
+  border-left: 1px dashed rgba(255, 255, 255, 0.14);
+  border-right: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9);
+}
+
+.home-3d-root .fscroll-start-line {
   position: absolute;
+  top: 0;
+  left: -2px;
+  right: -2px;
+  height: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.home-3d-root .fscroll-finish-line {
+  position: absolute;
+  bottom: 0;
+  left: -3px;
+  right: -3px;
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ffffff 0px,
+    #ffffff 3px,
+    #0a0a0a 3px,
+    #0a0a0a 6px
+  );
+  border: 1px solid rgba(232, 0, 13, 0.5);
+}
+
+.home-3d-root .fscroll-red-trail {
+  position: absolute;
+  top: 0;
   left: 0;
   right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0;
-  animation: lineSweep 6s ease-in-out infinite;
-}
-.hero-line:nth-child(1) { top: 20%; }
-.hero-line:nth-child(2) { top: 35%; }
-.hero-line:nth-child(3) { top: 50%; }
-.hero-line:nth-child(4) { top: 65%; }
-.hero-line:nth-child(5) { top: 78%; }
-.hero-line:nth-child(6) { top: 90%; }
-
-@keyframes lineSweep {
-  0%   { opacity: 0; transform: scaleX(0); transform-origin: left; }
-  30%  { opacity: 0.4; transform: scaleX(1); }
-  70%  { opacity: 0.4; transform: scaleX(1); }
-  100% { opacity: 0; transform: scaleX(0); transform-origin: right; }
+  height: 0%;
+  pointer-events: none;
+  overflow: visible;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 0 24px;
-}
-
-.hero-title {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.95;
-  margin-bottom: 24px;
-}
-.hero-num     { font-size: clamp(7rem, 22vw, 18rem); color: #fff; letter-spacing: -4px; }
-.hero-formula { font-size: clamp(3.5rem, 10vw, 8rem); color: #fff; letter-spacing: 8px; }
-.hero-student { font-size: clamp(3.5rem, 10vw, 8rem); letter-spacing: 8px; }
-
-.hero-sub {
-  font-family: var(--font-mono);
-  font-size: clamp(12px, 2vw, 15px);
-  letter-spacing: 4px;
-  color: var(--text-secondary);
-  margin-bottom: 40px;
-}
-
-.hero-ctas {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.scroll-indicator {
+.home-3d-root .fscroll-trail-core {
   position: absolute;
-  bottom: 32px;
+  top: 0;
+  bottom: 0;
   left: 50%;
+  width: 4px;
   transform: translateX(-50%);
-  z-index: 2;
-}
-.scroll-indicator span {
-  display: block;
-  width: 2px;
-  height: 48px;
-  background: linear-gradient(to bottom, var(--accent), transparent);
-  animation: scrollPulse 2s ease-in-out infinite;
-}
-@keyframes scrollPulse {
-  0%, 100% { opacity: 1; transform: scaleY(1); }
-  50% { opacity: 0.4; transform: scaleY(0.6); }
+  background: linear-gradient(
+    180deg,
+    rgba(232, 0, 13, 0.18) 0%,
+    rgba(232, 0, 13, 0.75) 65%,
+    #ff1e2b 100%
+  );
+  box-shadow: 0 0 12px #e8000d, 0 0 24px rgba(232, 0, 13, 0.65);
+  border-radius: 3px;
 }
 
-/* CAR TEASER */
-.car-teaser { padding: 0; }
-.car-teaser-bg {
-  position: relative;
-  min-height: 70vh;
-  background-color: #111;
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: center;
+.home-3d-root .fscroll-trail-tire-left,
+.home-3d-root .fscroll-trail-tire-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(232, 0, 13, 0.05) 0%,
+    rgba(232, 0, 13, 0.55) 55%,
+    #e8000d 100%
+  );
+  box-shadow: 0 0 8px rgba(232, 0, 13, 0.85);
 }
-.car-teaser-overlay {
+
+.home-3d-root .fscroll-trail-tire-left {
+  left: 0px;
+}
+
+.home-3d-root .fscroll-trail-tire-right {
+  right: 0px;
+}
+
+.home-3d-root .fscroll-car-thumb {
+  position: absolute;
+  top: 0%;
+  left: 50%;
+  width: 26px;
+  height: 56px;
+  transform: translate(-50%, 0);
+  cursor: grab;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.95))
+    drop-shadow(0 0 10px rgba(232, 0, 13, 0.55));
+  transition: filter 0.2s ease;
+  will-change: top, transform;
+}
+
+.home-3d-root .fscroll-car-thumb:hover,
+.home-3d-root .fscroll-car-thumb.dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 1))
+    drop-shadow(0 0 18px rgba(232, 0, 13, 0.95));
+}
+
+.home-3d-root .fscroll-car-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.home-3d-root .fscroll-afterburner {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 14px;
+  height: 22px;
+  transform: translateX(-50%) scaleY(0.4);
+  transform-origin: bottom center;
+  background: radial-gradient(
+    ellipse at 50% 90%,
+    #ffaa22 0%,
+    #e8000d 55%,
+    transparent 100%
+  );
+  filter: blur(2px);
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 0.12s, transform 0.12s;
+}
+
+/* ==========================================================================
+   3D VIEWPORT & VIRTUAL SCROLL ARCHITECTURE
+   ========================================================================== */
+.home-3d-root .experience-viewport {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 10;
+  background: radial-gradient(circle at 50% 48%, #180305 0%, #0a0a0a 62%, #050505 100%);
+}
+
+.home-3d-root .home3d-canvas-host,
+.home-3d-root .home3d-canvas {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(10,10,10,0.95) 40%, rgba(10,10,10,0.3) 100%);
-}
-.car-teaser-inner {
-  position: relative;
+  width: 100%;
+  height: 100%;
   z-index: 2;
-  padding-top: 80px;
-  padding-bottom: 80px;
+  pointer-events: none;
 }
-.car-teaser-text { max-width: 560px; }
-.car-teaser-text h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
-.inline-block { display: inline-block; }
 
-.bracket {
+.home-3d-root .scanline-overlay {
   position: absolute;
-  width: 40px;
-  height: 40px;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(232, 0, 13, 0.018) 2px,
+    rgba(232, 0, 13, 0.018) 4px
+  );
 }
-.bracket-tl { top: 24px; right: 24px; border-top: 3px solid var(--accent); border-right: 3px solid var(--accent); }
-.bracket-br { bottom: -20px; left: -20px; border-bottom: 3px solid var(--accent); border-left: 3px solid var(--accent); }
 
-/* ABOUT */
-.about-section { background: var(--surface); }
-.stats-block {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.home-3d-root .hero-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
 }
-.stat-item {
-  padding: 24px 32px;
+
+.home-3d-root .hero-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 0, 13, 0.35) 50%,
+    transparent 100%
+  );
+  animation: home3dLineSweep 6s ease-in-out infinite;
+}
+
+@keyframes home3dLineSweep {
+  0%,
+  100% {
+    transform: translateX(-35%);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateX(35%);
+    opacity: 0.65;
+  }
+}
+
+.home-3d-root .scroll-track {
+  width: 100%;
+  height: 540vh;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   UNIFIED BOTTOM CHAPTER HUD BAR
+   ========================================================================== */
+.home-3d-root .hud-bottom-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
+  background: rgba(10, 10, 10, 0.88);
+  border: 1px solid rgba(232, 0, 13, 0.32);
+  padding: 6px 14px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+  max-width: calc(100vw - 48px);
 }
-.stat-value {
+
+.home-3d-root .hud-chapters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.home-3d-root .hud-dock-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(20, 20, 20, 0.75);
+  border: 1px solid rgba(232, 0, 13, 0.22);
+  color: var(--text-secondary);
+  padding: 6px 11px;
   font-family: var(--font-display);
-  font-size: 4rem;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.home-3d-root .hud-dock-item:hover,
+.home-3d-root .hud-dock-item.active {
+  border-color: var(--accent);
+  color: #fff;
+  background: rgba(232, 0, 13, 0.22);
+  box-shadow: 0 0 14px rgba(232, 0, 13, 0.3);
+}
+
+.home-3d-root .hud-dock-index {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.home-3d-root .hud-dock-label {
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   STAGE LAYERS & SECTIONS
+   ========================================================================== */
+.home-3d-root section.stage-layer {
+  position: absolute;
+  inset: 0;
+  padding: 76px 0 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.home-3d-root section.stage-car-teaser,
+.home-3d-root section.stage-about,
+.home-3d-root section.stage-captains {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.home-3d-root section.stage-layer.stage-interactive a,
+.home-3d-root section.stage-layer.stage-interactive button,
+.home-3d-root section.stage-layer.stage-interactive .stage-panel,
+.home-3d-root section.stage-layer.stage-interactive .captain-card {
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   STAGE 1: HERO (1 [3D TIRE] 5 ADANA TEMREN)
+   ========================================================================== */
+.home-3d-root .stage-hero {
+  flex-direction: column;
+  text-align: center;
+}
+
+.home-3d-root .hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px;
+  z-index: 25;
+  will-change: transform, opacity;
+}
+
+.home-3d-root .temren-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--text-secondary);
+  background: rgba(20, 20, 20, 0.78);
+  border: 1px solid rgba(232, 0, 13, 0.35);
+  padding: 6px 14px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.home-3d-root .temren-arrow-icon {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.home-3d-root .hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+.home-3d-root .hero-num-row {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(5.2rem, 13.5vw, 11.2rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -4px;
+  line-height: 0.92;
+  position: relative;
+}
+
+.home-3d-root .hero-digit {
+  display: inline-block;
+  will-change: transform, opacity;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
+}
+
+/* The dot (.) between 1 and 5: target anchor for the 3D Formula tire */
+.home-3d-root .hero-dot-anchor {
+  display: inline-block;
+  width: clamp(24px, 3vw, 42px);
+  height: clamp(24px, 3vw, 42px);
+  margin: 0 clamp(6px, 0.7vw, 12px);
+  position: relative;
+  vertical-align: baseline;
+  transform: translateY(-0.04em);
+}
+
+.home-3d-root .hero-formula {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  margin-top: 4px;
+  will-change: transform, opacity;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.75);
+}
+
+.home-3d-root .hero-name-morph {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.home-3d-root .hero-temren-logo {
+  height: clamp(2.8rem, 7vw, 5.5rem);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(232, 0, 13, 0.45));
+  will-change: transform, opacity;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.home-3d-root .hero-sub {
+  font-family: var(--font-body);
+  font-size: clamp(13px, 1.3vw, 15.5px);
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 600px;
+  color: var(--text-secondary);
+  margin: 12px 0 20px;
+  will-change: transform, opacity;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.home-3d-root .hero-cta-group {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.home-3d-root .btn-primary:hover {
+  box-shadow: 0 0 20px rgba(232, 0, 13, 0.35);
+  transform: translateY(-2px);
+}
+
+.home-3d-root .btn-outline {
+  background: rgba(10, 10, 10, 0.58);
+  backdrop-filter: blur(8px);
+}
+
+.home-3d-root .btn-outline:hover {
+  box-shadow: 0 0 20px rgba(232, 0, 13, 0.25);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   STAGE 2 & STAGE 3 PANELS (BTR01-TUĞRUL & FORMULA STUDENT / MOTORSPORLARI)
+   ========================================================================== */
+.home-3d-root .stage-grid {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.home-3d-root .stage-grid-right {
+  justify-content: flex-end;
+}
+
+.home-3d-root .stage-panel {
+  position: relative;
+  width: min(100%, 480px);
+  background: rgba(14, 14, 14, 0.88);
+  border: 1px solid rgba(232, 0, 13, 0.34);
+  padding: 28px 28px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(232, 0, 13, 0.12);
+}
+
+.home-3d-root .stage-panel .red-line {
+  margin: 12px 0 20px;
+  box-shadow: 0 0 12px rgba(232, 0, 13, 0.6);
+}
+
+.home-3d-root .bracket-tl {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-top: 3px solid var(--accent);
+  border-right: 3px solid var(--accent);
+  pointer-events: none;
+}
+
+.home-3d-root .bracket-br {
+  position: absolute;
+  bottom: -10px;
+  left: -10px;
+  width: 34px;
+  height: 34px;
+  border-bottom: 3px solid var(--accent);
+  border-left: 3px solid var(--accent);
+  pointer-events: none;
+}
+
+.home-3d-root .panel-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.08;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+
+.home-3d-root .panel-desc {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.home-3d-root .stage-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-3d-root .stage-panel-actions .btn-primary,
+.home-3d-root .stage-panel-actions .btn-outline {
+  padding: 12px 20px;
+  font-size: 12px;
+}
+
+/* Stats Block inside Stage 3 (2023, 25+, 3) */
+.home-3d-root .stats-block {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.home-3d-root .stat-item {
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: rgba(20, 20, 20, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.home-3d-root .stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 2.8vw, 2.6rem);
   font-weight: 900;
   color: var(--accent);
   line-height: 1;
-  min-width: 100px;
+  margin-bottom: 6px;
 }
-.stat-label {
-  font-family: var(--font-mono);
-  font-size: 13px;
+
+.home-3d-root .stat-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
   color: var(--text-secondary);
-  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-/* CAPTAINS */
-.captains-section { background: var(--bg); }
-.captains-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-top: 48px;
+/* ==========================================================================
+   STAGE 4: // 2026–2027 TAKIM KAPTANLARI (5 Captains Grid)
+   ========================================================================== */
+.home-3d-root .captains-container {
+  width: 100%;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
 }
-.captain-card {
-  padding: 32px 24px;
-  text-align: center;
+
+.home-3d-root .captains-header {
+  margin-bottom: 8px;
+}
+
+.home-3d-root .captains-header .red-line {
+  margin: 12px 0 22px;
+}
+
+.home-3d-root .captains-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.home-3d-root .captain-card {
+  padding: 22px 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  text-align: center;
+  background: rgba(20, 20, 20, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
-.captain-photo-wrap {
-  width: 96px;
-  height: 96px;
+
+.home-3d-root .captain-photo-wrap {
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid var(--border);
-  transition: border-color 0.3s;
-}
-.captain-card:hover .captain-photo-wrap { border-color: var(--accent); }
-.captain-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-.captain-initials {
-  width: 100%;
-  height: 100%;
-  background: var(--surface);
+  border: 2px solid rgba(232, 0, 13, 0.35);
+  margin-bottom: 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  background: #1a1a1a;
+  display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.home-3d-root .captain-card:hover .captain-photo-wrap {
+  border-color: var(--accent);
+  box-shadow: 0 0 18px rgba(232, 0, 13, 0.4);
+}
+
+.home-3d-root .captain-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.home-3d-root .captain-initials {
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 800;
   color: var(--accent);
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
 }
-.captain-info h3 {
+
+.home-3d-root .captain-name {
   font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin-bottom: 6px;
 }
-.captain-info p {
-  font-family: var(--font-mono);
-  font-size: 12px;
+
+.home-3d-root .captain-role {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
   color: var(--accent);
-  letter-spacing: 1px;
-  margin-top: 6px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.home-3d-root .captains-cta {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .home-3d-root .captains-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .home-3d-root .captain-card {
+    padding: 16px 12px;
+  }
+  .home-3d-root .captain-photo-wrap {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+  }
 }
 
 @media (max-width: 900px) {
-  .captains-grid { grid-template-columns: repeat(2, 1fr); }
-  .about-section .grid-2 { grid-template-columns: 1fr; }
+  .home-3d-root section.stage-layer {
+    padding: 76px 0 64px;
+  }
+  .home-3d-root .stage-grid,
+  .home-3d-root .stage-grid-right {
+    justify-content: center;
+  }
+  .home-3d-root .stage-panel {
+    width: min(100%, 520px);
+    padding: 22px 20px;
+  }
+  .home-3d-root .hud-dock-item {
+    padding: 5px 8px;
+    font-size: 9.5px;
+  }
 }
-@media (max-width: 600px) {
-  .captains-grid { grid-template-columns: 1fr; }
-  .hero-ctas { flex-direction: column; align-items: center; }
+
+@media (max-width: 640px) {
+  .home-3d-root section.stage-layer {
+    padding: 72px 0 58px;
+  }
+  .home-3d-root .formula-scrollbar {
+    right: 4px;
+    width: 24px;
+  }
+  .home-3d-root .temren-badge {
+    font-size: 9.5px;
+    letter-spacing: 1.4px;
+    padding: 5px 10px;
+  }
+  .home-3d-root .hero-sub {
+    font-size: 12.5px;
+    margin: 10px 0 16px;
+  }
+  .home-3d-root .panel-heading {
+    font-size: 1.5rem;
+  }
+  .home-3d-root .panel-desc {
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+  .home-3d-root .stats-block {
+    gap: 8px;
+  }
+  .home-3d-root .stat-item {
+    padding: 12px 6px;
+  }
+  .home-3d-root .stat-value {
+    font-size: 1.5rem;
+  }
+  .home-3d-root .stat-label {
+    font-size: 9px;
+  }
+  .home-3d-root .captains-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .home-3d-root .captain-card {
+    padding: 10px 8px;
+  }
+  .home-3d-root .captain-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 220px;
+    width: 100%;
+    justify-self: center;
+  }
+  .home-3d-root .captain-photo-wrap {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 6px;
+  }
+  .home-3d-root .captain-name {
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+  .home-3d-root .captain-role {
+    font-size: 9px;
+  }
+  .home-3d-root .hud-bottom-bar {
+    bottom: 10px;
+    padding: 4px 8px;
+  }
+  .home-3d-root .hud-dock-label {
+    display: none;
+  }
+  .home-3d-root .hud-dock-item {
+    padding: 5px 10px;
+  }
 }

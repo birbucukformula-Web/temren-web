@@ -29,7 +29,7 @@ export default function HakkimizdaEng() {
             <div className="red-line" />
             <h2>Turning a Dream<br /><span className="text-red">Into Reality</span></h2>
             <p className="mt-24 text-secondary" style={{ lineHeight: '1.9' }}>
-              Founded in 2023 at Çukurova University, 1.5 Adana Formula Student aims to produce electric vehicle technologies and high-performance engineering solutions. We are a part of the "1.5 Adana Teknoloji" family, one of the most powerful technology and innovation communities in Adana, hosting more than 10 professional teams.
+              Founded in 2023 at Çukurova University as 1.5 Adana Formula Student, 1.5 Adana Temren aims to produce electric vehicle technologies and high-performance engineering solutions. Starting from the 2026–2027 season, we continue not merely as a Formula Student team, but as a motorsports team with Formula Student holding a strong place in its vision, under the 1.5 Adana Temren identity. We are a part of the "1.5 Adana Teknoloji" family, one of the most powerful technology and innovation communities in Adana, hosting more than 10 professional teams.
             </p>
             <p className="mt-16 text-secondary" style={{ lineHeight: '1.9' }}>
               With a young, dynamic, and interdisciplinary team, we are not just building a race car; we are creating an engineering culture that will shape the mobility solutions of the future.
@@ -42,8 +42,8 @@ export default function HakkimizdaEng() {
           </div>
           <div className="story-img reveal reveal-delay-2">
             <img
-              src={`${base}images/hakkimizda-images/biz-kimiz.JPG`}
-              alt="Team working moment"
+              src={`${base}images/2025-2026/galeri/fs26/galeri-gorsel-fst3.jpg`}
+              alt="1.5 Adana Temren team"
               onError={e => { e.target.parentElement.classList.add('img-placeholder') }}
             />
             <div className="img-bracket img-bracket-tl" />
@@ -82,7 +82,7 @@ export default function HakkimizdaEng() {
           <div className="workshop-grid mt-32">
             <div className="workshop-img-wrapper reveal">
               <img
-                src={`${base}images/atolye.jpeg`}
+                src={`${base}images/2025-2026/gorsel/atolye.jpeg`}
                 alt="Our Workshop"
                 className="workshop-main-img"
               />

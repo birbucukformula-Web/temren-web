@@ -13,8 +13,8 @@
 }
 
 .eu-hero h1 {
-  font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 1;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  line-height: 1.06;
   margin-top: 8px;
   margin-bottom: 24px;
 }
@@ -28,7 +28,60 @@
 
 /* CONTENT */
 .eu-content {
-  padding: 80px 0;
+  padding: 60px 0 80px;
+}
+
+/* SEZON SEKMELERİ */
+.eu-season-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eu-season-tab {
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 10px 34px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.eu-season-tab:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.eu-season-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.eu-season-meta {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 56px;
+}
+
+.eu-season-fade {
+  animation: euFadeIn 0.35s ease both;
+}
+
+@keyframes euFadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* DEPARTMAN BLOĞU */

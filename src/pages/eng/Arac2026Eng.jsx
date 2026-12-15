@@ -1,86 +1,87 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import '../Araclarimiz.css'
 
 const base = import.meta.env.BASE_URL
 
-// ─── TEKNİK VERİLER ──────────────────────────────────────────────────────────
+const gallery2026 = [
+  { src: 'images/2025-2026/2025-arac-images/araba-yan.jpeg', label: 'Side Profile', contain: false },
+  { src: 'images/2025-2026/2025-arac-images/araba-egimli.jpeg', label: '3/4 Angle', contain: false },
+  { src: 'images/2025-2026/2025-arac-images/araba-on.png', label: 'Front View', contain: true },
+  { src: 'images/2025-2026/2025-arac-images/araba-on-1.png', label: 'Front Wing & Nose', contain: true },
+]
+
+// ─── TECHNICAL SPECIFICATIONS ────────────────────────────────────────────────
 const specs2026 = [
-  { key: 'Motor Type',      value: 'Electric' },
-  { key: 'Chassis',            value: 'Steel Tube Spaceframe' },
-  { key: 'Total Weight',  value: '~230 kg' },
-  { key: 'Power',             value: '80 kW' },
-  { key: 'Acceleration',       value: '3.9s (0-100)' },
-  { key: 'Wheelbase', value: '1530 mm' },
+  { key: 'Motor Type',   value: 'Electric' },
+  { key: 'Chassis',      value: 'Steel Tube Spaceframe' },
+  { key: 'Total Weight', value: '~230 kg' },
+  { key: 'Power',        value: '80 kW' },
+  { key: 'Acceleration', value: '3.9s (0-100)' },
+  { key: 'Wheelbase',    value: '1530 mm' },
 ]
 
 export default function Arac2026Eng() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activePhoto = gallery2026[activeIndex]
+
   return (
     <div style={{ paddingTop: '80px' }}>
       <section className="season-section">
         <div className="container">
+          <Link to="/araclarimiz" className="season-back-link">← BACK TO VEHICLES</Link>
+
           <div className="season-title-box reveal">
+            <p className="section-label">// 2025–2026 SEASON · METAMORPHOSIS</p>
             <h2>BAF02-<span className="text-red">METAMORF</span></h2>
+            <p className="season-subtitle-tag">E01 · 1.5 ADANA FORMULA STUDENT</p>
           </div>
-          
-<div className="season-main-img is-assembly-placeholder reveal">
-  <div className="assembly-container">
-    
-    {/* OYUNDAKİ ARAÇLA BİREBİR AYNI ÇİZGİLERE SAHİP BİRLEŞEN SVG */}
-    <div className="assembly-car-wrapper">
-      <svg viewBox="0 0 100 36" fill="currentColor" className="f1-assembly-svg">
-        
-        {/* PARÇA 1: SOLDAN GELEN ARKA KANAT (Oyun ile Birebir Aynı) */}
-        <g className="part-back">
-          <path d="M 4 8 L 18 8 L 15 22 L 4 22 Z" />
-          <path d="M 2 8 L 18 8" stroke="currentColor" strokeWidth="2" />
-        </g>
 
-        {/* PARÇA 2: YUKARIDAN GELEN ŞASİ, KOKPİT VE HALO (Oyun ile Birebir Aynı) */}
-        <g className="part-body">
-          <path d="M 12 22 L 20 18 L 38 17 C 42 12, 52 12, 56 17 L 72 20 L 92 26 L 98 28 L 98 30 L 88 30 L 76 29 L 58 28 L 22 28 Z" />
-          <path d="M 46 17 C 48 14, 54 14, 57 17 Z" fill="#0d0d0d" />
-          <circle cx="49" cy="15.5" r="1.8" />
-        </g>
+          <div className="season-main-img reveal reveal-delay-1">
+            <img
+              src={`${base}${activePhoto.src}`}
+              alt={`BAF02-METAMORF — ${activePhoto.label}`}
+              className={activePhoto.contain ? 'is-contain' : ''}
+            />
+          </div>
 
-        {/* PARÇA 3: SAĞDAN GELEN ÖN KANAT VE BURUN (Oyun ile Birebir Aynı) */}
-        <g className="part-front">
-          <path d="M 88 30 L 98 30 L 96 25 L 88 28 Z" />
-          <path d="M 88 31 L 100 31" stroke="currentColor" strokeWidth="1.5" />
-        </g>
+          <div className="vehicle-thumbs reveal reveal-delay-1">
+            {gallery2026.map((photo, idx) => (
+              <button
+                key={photo.src}
+                type="button"
+                className={`vehicle-thumb-btn ${idx === activeIndex ? 'active' : ''}`}
+                onClick={() => setActiveIndex(idx)}
+              >
+                <img
+                  src={`${base}${photo.src}`}
+                  alt={photo.label}
+                  className={photo.contain ? 'is-contain' : ''}
+                />
+                <span className="vehicle-thumb-label">{photo.label}</span>
+              </button>
+            ))}
+          </div>
 
-        {/* PARÇA 4: AŞAĞIDAN GELEN TEKERLEKLER (Siyah Çeperli - Oyun ile Birebir Aynı) */}
-        <g className="part-wheels">
-          <circle cx="26" cy="28" r="7.5" fill="currentColor" stroke="#0d0d0d" strokeWidth="1" />
-          <circle cx="26" cy="28" r="3" fill="#0d0d0d" />
-          <circle cx="78" cy="28" r="7.5" fill="currentColor" stroke="#0d0d0d" strokeWidth="1" />
-          <circle cx="78" cy="28" r="3" fill="#0d0d0d" />
-        </g>
-
-      </svg>
-    </div>
-
-    {/* METİN ALANI */}
-    <span className="assembly-tag">// IN PRODUCTION</span>
-    <h3 className="assembly-title">COMING SOON</h3>
-    <p className="assembly-desc">2025-2026 Season Vehicle is in Assembly Phase</p>
-
-  </div>
-</div>
-
-          <div className="season-intro-text mt-32 reveal reveal-delay-2 text-secondary" style={{ maxWidth: '800px' }}>
-            <h3 className="text-white mb-16" style={{ fontSize: '1.5rem', letterSpacing: '1px' }}>WE ARE EVOLVING: LIGHTER, STRONGER, MORE AGGRESSIVE</h3>
-            <p style={{ lineHeight: '1.8' }}>
-              We left our mark on the asphalt with our first vehicle, and now we are coming to rewrite the rules of that asphalt. Every sound of metal rising from the workshop and every welding spark struck is a harbinger of a much faster future. As the 1.5 Adana Formula Student team, we are transforming all the experience and data we have gained from the past into pure speed in our 2025-2026 season vehicle. This new design, currently rising millimeter by millimeter on the assembly line, is counting the days to become the sharpest point our university's engineering vision has reached.
+          <div className="season-intro-text mt-32 reveal reveal-delay-2 text-secondary" style={{ maxWidth: '820px' }}>
+            <h3 className="text-white" style={{ fontSize: '1.5rem', letterSpacing: '1px', marginBottom: '16px' }}>
+              SYMBOL OF TRANSFORMATION: LIGHTER, STRONGER, MORE AGGRESSIVE
+            </h3>
+            <p style={{ lineHeight: '1.85' }}>
+              We made our first mark on the asphalt with BAF01-Koza, and with <strong>BAF02-Metamorf</strong> we turned that step into a true transformation. The metamorphosis season was never just about building a car—it meant rebuilding our engineering culture, our organization, and our outlook on the future from scratch. Bearing number E01 in the 2025–2026 season, BAF02-Metamorf became the cornerstone of the new era leading into 1.5 Adana Temren.
             </p>
           </div>
 
           <div className="season-specs mt-48">
             <p className="section-label reveal">// TECHNICAL SPECIFICATIONS</p>
             <div className="red-line reveal" />
-            
-            <div className="specs-intro-text mt-32 mb-32 reveal reveal-delay-1 text-secondary" style={{ maxWidth: '800px' }}>
-              <h3 className="text-white mb-16" style={{ fontSize: '1.5rem', letterSpacing: '1px' }}>AT THE LIMITS OF ENGINEERING: A 3.9-SECOND CLAIM</h3>
-              <p style={{ lineHeight: '1.8' }}>
-                When constructing our second vehicle, our only goal on the table was to exceed the limits. We completely optimized our chassis geometry, reducing our total weight to the ~230 kg range and upgrading our power unit to 80 kW. This renewed steel tubular space frame architecture, which maximizes cornering stability with its 1530 mm wheelbase, aims to reach from 0 to 100 kilometers per hour in just 3.9 seconds. These numbers are not just goals on paper; they are the mathematical proof of our new character challenging our rivals on the track.
+
+            <div className="specs-intro-text mt-32 reveal reveal-delay-1 text-secondary" style={{ maxWidth: '820px', marginBottom: '32px' }}>
+              <h3 className="text-white" style={{ fontSize: '1.5rem', letterSpacing: '1px', marginBottom: '16px' }}>
+                AT THE LIMITS OF ENGINEERING: A 3.9-SECOND CLAIM
+              </h3>
+              <p style={{ lineHeight: '1.85' }}>
+                When constructing our second vehicle, our sole goal was to push past every boundary. We completely optimized our chassis geometry, bringing total weight down to the ~230 kg range and upgrading our powertrain to 80 kW. Combined with a 1530 mm wheelbase and a full aerodynamics package, this renewed steel tubular spaceframe was engineered for a 3.9-second 0–100 km/h target.
               </p>
             </div>
             <div className="specs-grid reveal reveal-delay-1">
@@ -92,7 +93,6 @@ export default function Arac2026Eng() {
               ))}
             </div>
           </div>
-
         </div>
       </section>
     </div>
