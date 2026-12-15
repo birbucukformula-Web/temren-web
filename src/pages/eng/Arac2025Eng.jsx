@@ -1,26 +1,17 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../Araclarimiz.css'
 
 const base = import.meta.env.BASE_URL
-
-const gallery2025 = [
-  { src: 'images/2024-2025/2024-2025-arac/24-25-arac.jpeg', label: 'Full View', contain: false },
-  { src: 'images/2024-2025/2024-2025-arac/arac-buyuk.jpg', label: 'Carbon Nose & Cockpit', contain: true },
-]
 
 // ─── TECHNICAL SPECIFICATIONS ────────────────────────────────────────────────
 const specs2025 = [
   { key: 'Motor Type',   value: 'Electric' },
   { key: 'Chassis',      value: 'Steel Tube Spaceframe' },
   { key: 'Total Weight', value: '250 kg' },
-  { key: 'Power',        value: '60 kW' },
+  { key: 'Power',        value: '20 kW' },
 ]
 
 export default function Arac2025Eng() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const activePhoto = gallery2025[activeIndex]
-
   return (
     <div style={{ paddingTop: '80px' }}>
       <section className="season-section">
@@ -35,28 +26,10 @@ export default function Arac2025Eng() {
 
           <div className="season-main-img reveal reveal-delay-1">
             <img
-              src={`${base}${activePhoto.src}`}
-              alt={`2024-2025 Season Vehicle — ${activePhoto.label}`}
-              className={activePhoto.contain ? 'is-contain' : ''}
+              src={`${base}images/2024-2025/2024-2025-arac/24-25-arac.webp`}
+              alt="BAF01-KOZA — 2024-2025 Season Vehicle"
+              decoding="async"
             />
-          </div>
-
-          <div className="vehicle-thumbs vehicle-thumbs--2 reveal reveal-delay-1">
-            {gallery2025.map((photo, idx) => (
-              <button
-                key={photo.src}
-                type="button"
-                className={`vehicle-thumb-btn ${idx === activeIndex ? 'active' : ''}`}
-                onClick={() => setActiveIndex(idx)}
-              >
-                <img
-                  src={`${base}${photo.src}`}
-                  alt={photo.label}
-                  className={photo.contain ? 'is-contain' : ''}
-                />
-                <span className="vehicle-thumb-label">{photo.label}</span>
-              </button>
-            ))}
           </div>
 
           <div className="season-intro-text mt-32 reveal reveal-delay-2 text-secondary" style={{ maxWidth: '820px' }}>
@@ -77,7 +50,7 @@ export default function Arac2025Eng() {
                 POWER, BALANCE, AND THE COURAGE OF THE FIRST STEP
               </h3>
               <p style={{ lineHeight: '1.85' }}>
-                Our main goal when designing our first vehicle was to combine stability, safety, and optimum performance in a single chassis. We carried out days of simulations to learn the dynamics of electric powertrains and transfer this technology to the road in the most efficient way. While focusing on sustainable performance with our 60 kW electric motor, we built an agile structure without compromising safety with our 250 kg total weight and durable steel tubular space frame chassis. The collective wisdom of a huge team lies in every weld mark and every tightened bolt.
+                Our main goal when designing our first vehicle was to combine stability, safety, and optimum performance in a single chassis. We carried out days of simulations to learn the dynamics of electric powertrains and transfer this technology to the road in the most efficient way. While focusing on sustainable performance with our 20 kW electric motor, we built an agile structure without compromising safety with our 250 kg total weight and durable steel tubular space frame chassis. The collective wisdom of a huge team lies in every weld mark and every tightened bolt.
               </p>
             </div>
 

@@ -129,6 +129,7 @@
   position: relative;
   aspect-ratio: 4/3;
   width: 100%;
+  background: #141418;
 }
 
 .album-cover img {
@@ -248,8 +249,40 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 80%;
-  max-height: 80vh;
+  max-width: 82%;
+  max-height: 84vh;
+}
+
+.lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(72vw, 480px);
+  min-height: 44vh;
+}
+
+.lightbox-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lightbox-spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  border-top-color: var(--accent);
+  animation: lightboxSpin 0.72s linear infinite;
+}
+
+@keyframes lightboxSpin {
+  to { transform: rotate(360deg); }
 }
 
 .lightbox-image {
@@ -258,7 +291,17 @@
   object-fit: contain;
   border-radius: 8px;
   box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-  animation: fadeIn 0.4s ease;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.lightbox-image.is-loading {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.lightbox-image.is-loaded {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .lightbox-caption {

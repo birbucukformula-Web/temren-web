@@ -124,13 +124,13 @@ const ROUTE_SEO = {
     tr: {
       title: 'Sponsorlarımız | 1.5 Adana Temren',
       description:
-        '1.5 Adana Temren’in 2026–2027 ve 2025–2026 sezonlarında Altın, Gümüş, Bronz ve Destekçi kategorilerinde yanımızda olan değerli sponsorlarımız.',
+        '1.5 Adana Temren’in 2025–2026 sezonunda Altın, Gümüş, Bronz ve Destekçi kategorilerinde yanımızda olan değerli sponsorlarımız.',
       crumb: 'Sponsorlar',
     },
     en: {
       title: 'Our Sponsors | 1.5 Adana Temren',
       description:
-        'Meet the Gold, Silver, Bronze, and Supporter partners backing 1.5 Adana Temren across our 2026–2027 and 2025–2026 seasons.',
+        'Meet the Gold, Silver, Bronze, and Supporter partners backing 1.5 Adana Temren in our 2025–2026 season.',
       crumb: 'Sponsors',
     },
   },

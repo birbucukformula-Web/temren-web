@@ -42,7 +42,7 @@ export default function HakkimizdaEng() {
           </div>
           <div className="story-img reveal reveal-delay-2">
             <img
-              src={`${base}images/2025-2026/galeri/fs26/galeri-gorsel-fst3.jpg`}
+              src={`${base}images/2025-2026/galeri/fs26/galeri-gorsel-fst3.webp`}
               alt="1.5 Adana Temren team"
               onError={e => { e.target.parentElement.classList.add('img-placeholder') }}
             />

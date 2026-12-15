@@ -52,8 +52,39 @@ export default function Home3DExperience({ content, captains, stats }) {
   return (
     <div className="home-3d-root" ref={rootRef}>
       {/* ====================================================================
-          CUSTOM FORMULA CAR SCROLLBAR WITH GLOWING RED TRAIL (Right Edge)
+          START-GRID LAUNCH CALLOUT + CUSTOM FORMULA CAR SCROLLBAR (Right Edge)
           ==================================================================== */}
+      <button
+        type="button"
+        className="scroll-indicator"
+        id="scroll-indicator"
+        aria-label={content.scrollAria}
+      >
+        <span className="scroll-cue-card">
+          <span className="scroll-cue-header">
+            <span className="f1-start-lights" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </span>
+            <span className="scroll-cue-tag">START // E01</span>
+          </span>
+          <span className="scroll-cue-main">
+            <span className="scroll-cue-text">{content.scrollHint}</span>
+            <span className="scroll-cue-mini-chevrons" aria-hidden="true">
+              <span />
+              <span />
+            </span>
+          </span>
+        </span>
+        <span className="scroll-cue-connector" aria-hidden="true">
+          <span className="scroll-cue-line" />
+          <span className="scroll-cue-dot" />
+        </span>
+      </button>
+
       <div
         className="formula-scrollbar"
         id="formula-scrollbar"
@@ -61,6 +92,15 @@ export default function Home3DExperience({ content, captains, stats }) {
       >
         <div className="fscroll-track" id="fscroll-track">
           <div className="fscroll-start-line" />
+
+          {/* Cascading Red Launch Chevrons ahead of the E01 Car's Front Wing */}
+          <div className="fscroll-track-chevrons" id="fscroll-track-chevrons" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
 
           <div className="fscroll-red-trail" id="fscroll-red-trail">
             <div className="fscroll-trail-core" />

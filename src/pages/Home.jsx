@@ -17,6 +17,8 @@ const stats = [
 const content = {
   scrollbarTitle: 'Kaydırmak için sürükleyin veya tıklayın',
   scrollbarAria: 'Sayfa Kaydırma Aracı',
+  scrollHint: 'KEŞFETMEK İÇİN KAYDIR',
+  scrollAria: 'Keşfetmek için aşağı kaydır',
   hudAria: 'Bölüm Paneli',
   chapters: [
     { index: '01', label: 'TEMREN',        target: '0',    title: '01 // 1.5 Adana Temren' },

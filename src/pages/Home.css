@@ -1,5 +1,5 @@
 /* ==========================================================================
-   1.5 ADANA TEMREN — SCOPED 3D SCROLL-DRIVEN HOMEPAGE STYLES
+   1.5 ADANA TEMREN — SCOPED 3D SCROLL-DRIVEN HOMEPAGE STYLES (Desktop + Mobile)
    Preserves site-wide Montserrat + Plus Jakarta Sans typography & Navbar/Footer
    ========================================================================== */
 
@@ -21,8 +21,186 @@ html.home-3d-active body::-webkit-scrollbar {
 }
 
 /* ==========================================================================
-   CUSTOM RIGHT-EDGE FORMULA CAR SCROLLBAR WITH GLOWING RED TRAIL
+   START-GRID LAUNCH CALLOUT + RIGHT-EDGE FORMULA CAR SCROLLBAR
    ========================================================================== */
+.home-3d-root .scroll-indicator {
+  position: fixed;
+  top: 81px;
+  right: 40px;
+  z-index: 185;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.home-3d-root .scroll-cue-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  background: rgba(10, 10, 14, 0.9);
+  border: 1px solid rgba(232, 0, 13, 0.48);
+  border-right: 2.5px solid var(--accent);
+  border-radius: 5px;
+  padding: 6px 11px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 18px rgba(232, 0, 13, 0.22);
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.home-3d-root .scroll-indicator:hover .scroll-cue-card {
+  border-color: var(--accent);
+  background: rgba(18, 10, 12, 0.95);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.9), 0 0 24px rgba(232, 0, 13, 0.48);
+}
+
+.home-3d-root .scroll-cue-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.home-3d-root .f1-start-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+}
+
+.home-3d-root .f1-start-lights span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(232, 0, 13, 0.25);
+  animation: home3dStartLights 2.2s ease-in-out infinite;
+}
+
+.home-3d-root .f1-start-lights span:nth-child(1) { animation-delay: 0s; }
+.home-3d-root .f1-start-lights span:nth-child(2) { animation-delay: 0.18s; }
+.home-3d-root .f1-start-lights span:nth-child(3) { animation-delay: 0.36s; }
+.home-3d-root .f1-start-lights span:nth-child(4) { animation-delay: 0.54s; }
+.home-3d-root .f1-start-lights span:nth-child(5) { animation-delay: 0.72s; }
+
+.home-3d-root .scroll-cue-tag {
+  font-family: var(--font-display);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: rgba(245, 245, 245, 0.58);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-3d-root .scroll-cue-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-3d-root .scroll-cue-text {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-3d-root .scroll-cue-mini-chevrons {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -2px;
+}
+
+.home-3d-root .scroll-cue-mini-chevrons span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.8px solid var(--accent);
+  border-bottom: 1.8px solid var(--accent);
+  transform: rotate(45deg);
+  margin-top: -2px;
+  animation: home3dScrollChevronPulse 1.5s ease-in-out infinite;
+}
+
+.home-3d-root .scroll-cue-mini-chevrons span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.home-3d-root .scroll-cue-connector {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.home-3d-root .scroll-cue-line {
+  display: block;
+  width: 14px;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(232, 0, 13, 0.55), #ff2a36);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.home-3d-root .scroll-cue-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff2a36;
+  box-shadow: 0 0 8px var(--accent), 0 0 14px var(--accent);
+  animation: home3dScrollDotPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes home3dStartLights {
+  0%,
+  15% {
+    background: rgba(232, 0, 13, 0.22);
+    box-shadow: none;
+  }
+  35%,
+  80% {
+    background: #ff1e2b;
+    box-shadow: 0 0 6px #e8000d;
+  }
+  100% {
+    background: rgba(232, 0, 13, 0.22);
+    box-shadow: none;
+  }
+}
+
+@keyframes home3dScrollDotPulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+@keyframes home3dScrollChevronPulse {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .home-3d-root .formula-scrollbar {
   position: fixed;
   top: 78px;
@@ -55,6 +233,46 @@ html.home-3d-active body::-webkit-scrollbar {
   height: 3px;
   background: var(--accent);
   box-shadow: 0 0 8px var(--accent);
+}
+
+.home-3d-root .fscroll-track-chevrons {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  pointer-events: none;
+  z-index: 1;
+  will-change: opacity;
+}
+
+.home-3d-root .fscroll-track-chevrons span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.8px solid var(--accent);
+  border-bottom: 1.8px solid var(--accent);
+  transform: rotate(45deg);
+  filter: drop-shadow(0 0 4px var(--accent));
+  animation: home3dTrackChevronRunway 1.5s ease-in-out infinite;
+}
+
+.home-3d-root .fscroll-track-chevrons span:nth-child(2) { animation-delay: 0.15s; }
+.home-3d-root .fscroll-track-chevrons span:nth-child(3) { animation-delay: 0.3s; }
+.home-3d-root .fscroll-track-chevrons span:nth-child(4) { animation-delay: 0.45s; }
+.home-3d-root .fscroll-track-chevrons span:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes home3dTrackChevronRunway {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  45% {
+    opacity: 0.95;
+  }
 }
 
 .home-3d-root .fscroll-finish-line {
@@ -179,6 +397,7 @@ html.home-3d-active body::-webkit-scrollbar {
   left: 0;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   z-index: 10;
   background: radial-gradient(circle at 50% 48%, #180305 0%, #0a0a0a 62%, #050505 100%);
@@ -275,8 +494,6 @@ html.home-3d-active body::-webkit-scrollbar {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
 }
 
 .home-3d-root .hud-dock-item {
@@ -346,9 +563,13 @@ html.home-3d-active body::-webkit-scrollbar {
 /* ==========================================================================
    STAGE 1: HERO (1 [3D TIRE] 5 ADANA TEMREN)
    ========================================================================== */
-.home-3d-root .stage-hero {
+.home-3d-root section.stage-hero {
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 1.8vh, 20px);
   text-align: center;
+  padding: 72px 0 64px;
 }
 
 .home-3d-root .hero-content {
@@ -371,8 +592,8 @@ html.home-3d-active body::-webkit-scrollbar {
   color: var(--text-secondary);
   background: rgba(20, 20, 20, 0.78);
   border: 1px solid rgba(232, 0, 13, 0.35);
-  padding: 6px 14px;
-  margin-bottom: 10px;
+  padding: 5px 14px;
+  margin-bottom: clamp(6px, 1.1vh, 10px);
   text-transform: uppercase;
   backdrop-filter: blur(8px);
 }
@@ -394,7 +615,7 @@ html.home-3d-active body::-webkit-scrollbar {
   align-items: baseline;
   justify-content: center;
   font-family: var(--font-display);
-  font-size: clamp(5.2rem, 13.5vw, 11.2rem);
+  font-size: clamp(5rem, min(13.5vw, 23vh), 11.2rem);
   font-weight: 900;
   color: #ffffff;
   letter-spacing: -4px;
@@ -408,12 +629,11 @@ html.home-3d-active body::-webkit-scrollbar {
   text-shadow: 0 10px 40px rgba(0, 0, 0, 0.85);
 }
 
-/* The dot (.) between 1 and 5: target anchor for the 3D Formula tire */
 .home-3d-root .hero-dot-anchor {
   display: inline-block;
-  width: clamp(24px, 3vw, 42px);
-  height: clamp(24px, 3vw, 42px);
-  margin: 0 clamp(6px, 0.7vw, 12px);
+  width: clamp(18px, 0.24em, 44px);
+  height: clamp(18px, 0.24em, 44px);
+  margin: 0 0.055em;
   position: relative;
   vertical-align: baseline;
   transform: translateY(-0.04em);
@@ -421,7 +641,7 @@ html.home-3d-active body::-webkit-scrollbar {
 
 .home-3d-root .hero-formula {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+  font-size: clamp(2.1rem, min(5.4vw, 9.5vh), 4.4rem);
   font-weight: 900;
   color: #ffffff;
   letter-spacing: 0.14em;
@@ -436,12 +656,12 @@ html.home-3d-active body::-webkit-scrollbar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 8px;
-  margin-bottom: 6px;
+  margin-top: clamp(4px, 0.9vh, 8px);
+  margin-bottom: 4px;
 }
 
 .home-3d-root .hero-temren-logo {
-  height: clamp(2.8rem, 7vw, 5.5rem);
+  height: clamp(2.6rem, min(7vw, 11.5vh), 5.5rem);
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 24px rgba(232, 0, 13, 0.45));
@@ -452,12 +672,12 @@ html.home-3d-active body::-webkit-scrollbar {
 
 .home-3d-root .hero-sub {
   font-family: var(--font-body);
-  font-size: clamp(13px, 1.3vw, 15.5px);
+  font-size: clamp(12.5px, 1.3vw, 15.5px);
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.58;
   max-width: 600px;
   color: var(--text-secondary);
-  margin: 12px 0 20px;
+  margin: clamp(6px, 1.3vh, 12px) 0 clamp(10px, 1.8vh, 18px);
   will-change: transform, opacity;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
 }
@@ -566,7 +786,6 @@ html.home-3d-active body::-webkit-scrollbar {
   font-size: 12px;
 }
 
-/* Stats Block inside Stage 3 (2023, 25+, 3) */
 .home-3d-root .stats-block {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -607,7 +826,7 @@ html.home-3d-active body::-webkit-scrollbar {
    ========================================================================== */
 .home-3d-root .captains-container {
   width: 100%;
-  padding-top: 16px;
+  padding-top: clamp(0px, 2.5vh, 28px);
   display: flex;
   flex-direction: column;
 }
@@ -700,9 +919,19 @@ html.home-3d-active body::-webkit-scrollbar {
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS (Mobile-First 3D Framing & Scroll Cue)
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
+  .home-3d-root .scroll-cue-card {
+    padding: 5px 9px;
+  }
+  .home-3d-root .scroll-cue-text {
+    font-size: 9.2px;
+    letter-spacing: 1.1px;
+  }
+  .home-3d-root .scroll-cue-line {
+    width: 10px;
+  }
   .home-3d-root .captains-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
@@ -718,93 +947,371 @@ html.home-3d-active body::-webkit-scrollbar {
 }
 
 @media (max-width: 900px) {
+  .home-3d-root .scroll-indicator {
+    top: 72px;
+    right: 26px;
+  }
+  .home-3d-root .fscroll-track-chevrons {
+    top: 48px;
+    gap: 10px;
+  }
+  .home-3d-root .fscroll-track-chevrons span {
+    width: 5px;
+    height: 5px;
+  }
+  .home-3d-root .container {
+    padding: 0 30px 0 16px;
+  }
+  .home-3d-root .formula-scrollbar {
+    top: 72px;
+    bottom: 58px;
+    right: 3px;
+    width: 22px;
+  }
+  .home-3d-root .fscroll-track {
+    width: 10px;
+  }
+  .home-3d-root .fscroll-car-thumb {
+    width: 19px;
+    height: 42px;
+  }
   .home-3d-root section.stage-layer {
-    padding: 76px 0 64px;
+    padding: 72px 0 60px;
+  }
+  .home-3d-root section.stage-car-teaser,
+  .home-3d-root section.stage-about {
+    align-items: flex-end;
+    padding-bottom: 66px;
   }
   .home-3d-root .stage-grid,
   .home-3d-root .stage-grid-right {
     justify-content: center;
   }
   .home-3d-root .stage-panel {
-    width: min(100%, 520px);
-    padding: 22px 20px;
-  }
-  .home-3d-root .hud-dock-item {
-    padding: 5px 8px;
-    font-size: 9.5px;
-  }
-}
-
-@media (max-width: 640px) {
-  .home-3d-root section.stage-layer {
-    padding: 72px 0 58px;
-  }
-  .home-3d-root .formula-scrollbar {
-    right: 4px;
-    width: 24px;
-  }
-  .home-3d-root .temren-badge {
-    font-size: 9.5px;
-    letter-spacing: 1.4px;
-    padding: 5px 10px;
-  }
-  .home-3d-root .hero-sub {
-    font-size: 12.5px;
-    margin: 10px 0 16px;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px 18px;
   }
   .home-3d-root .panel-heading {
-    font-size: 1.5rem;
+    font-size: clamp(1.45rem, 4.8vw, 2rem);
+    margin-bottom: 10px;
   }
   .home-3d-root .panel-desc {
     font-size: 13.5px;
-    margin-bottom: 16px;
+    line-height: 1.55;
+    margin-bottom: 14px;
   }
-  .home-3d-root .stats-block {
-    gap: 8px;
+  .home-3d-root .stage-panel .red-line {
+    margin: 8px 0 12px;
+    width: 48px;
   }
-  .home-3d-root .stat-item {
-    padding: 12px 6px;
+  .home-3d-root .captains-container {
+    padding-top: 0;
+    justify-content: center;
   }
-  .home-3d-root .stat-value {
-    font-size: 1.5rem;
+  .home-3d-root .captains-header {
+    margin-bottom: 4px;
   }
-  .home-3d-root .stat-label {
-    font-size: 9px;
+  .home-3d-root .captains-header .section-label {
+    margin-bottom: 6px;
+  }
+  .home-3d-root .captains-header .red-line {
+    margin: 6px 0 12px;
   }
   .home-3d-root .captains-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     margin-bottom: 14px;
   }
   .home-3d-root .captain-card {
-    padding: 10px 8px;
+    padding: 14px 10px;
+  }
+  .home-3d-root .captain-photo-wrap {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 8px;
+  }
+  .home-3d-root .captain-name {
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+  .home-3d-root .captain-role {
+    font-size: 9.5px;
+    letter-spacing: 0.8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-3d-root .container {
+    padding: 0 26px 0 12px;
+  }
+  .home-3d-root section.stage-hero {
+    padding: 88px 0 56px;
+    gap: 10px;
+  }
+  .home-3d-root .hero-content {
+    padding: 0 16px;
+  }
+  .home-3d-root .temren-badge {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+    padding: 4px 10px;
+    gap: 6px;
+    max-width: calc(100vw - 38px);
+    text-align: center;
+  }
+  .home-3d-root .hero-num-row {
+    font-size: clamp(4.4rem, min(21vw, 17vh), 6.2rem);
+    letter-spacing: -2px;
+  }
+  .home-3d-root .hero-dot-anchor {
+    width: clamp(20px, 5.5vw, 26px);
+    height: clamp(20px, 5.5vw, 26px);
+    margin: 0 5px;
+  }
+  .home-3d-root .hero-formula {
+    font-size: clamp(1.9rem, min(9vw, 7vh), 2.8rem);
+    letter-spacing: 4px;
+  }
+  .home-3d-root .hero-temren-logo {
+    height: clamp(2.3rem, min(10.5vw, 8.5vh), 3.4rem);
+  }
+  .home-3d-root .hero-sub {
+    font-size: 11.5px;
+    line-height: 1.48;
+    margin: 8px 0 14px;
+    padding: 0 6px;
+  }
+  .home-3d-root .hero-cta-group {
+    gap: 10px;
+    padding: 0 8px;
+  }
+  .home-3d-root .stage-hero .btn-primary,
+  .home-3d-root .stage-hero .btn-outline {
+    padding: 10px 14px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+  .home-3d-root .scroll-indicator {
+    top: 72px;
+    right: 26px;
+  }
+  .home-3d-root .scroll-cue-card {
+    padding: 4px 8px;
+    gap: 2px;
+  }
+  .home-3d-root .f1-start-lights span {
+    width: 4px;
+    height: 4px;
+  }
+  .home-3d-root .scroll-cue-tag {
+    font-size: 7.5px;
+    letter-spacing: 1px;
+  }
+  .home-3d-root .scroll-cue-text {
+    font-size: 8.4px;
+    letter-spacing: 0.9px;
+  }
+  .home-3d-root .scroll-cue-line {
+    width: 8px;
+  }
+  .home-3d-root .scroll-cue-dot {
+    width: 5px;
+    height: 5px;
+  }
+  .home-3d-root .hud-bottom-bar {
+    bottom: max(8px, env(safe-area-inset-bottom, 8px));
+    left: 8px;
+    right: 26px;
+    transform: none;
+    width: auto;
+    max-width: none;
+    padding: 4px;
+  }
+  .home-3d-root .hud-chapters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .home-3d-root .hud-dock-item {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1px;
+    padding: 4px 2px;
+    font-size: 7.5px;
+    letter-spacing: 0.2px;
+    line-height: 1.15;
+    text-align: center;
+    min-width: 0;
+  }
+  .home-3d-root .hud-dock-index {
+    font-size: 8px;
+    line-height: 1;
+  }
+  .home-3d-root .hud-dock-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .home-3d-root section.stage-car-teaser,
+  .home-3d-root section.stage-about {
+    padding-bottom: 58px;
+  }
+  .home-3d-root .stage-panel {
+    padding: 15px 14px;
+  }
+  .home-3d-root .bracket-tl {
+    top: 8px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border-width: 2px;
+  }
+  .home-3d-root .bracket-br {
+    bottom: -5px;
+    left: -5px;
+    width: 22px;
+    height: 22px;
+    border-width: 2px;
+  }
+  .home-3d-root .section-label {
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
+    margin-bottom: 6px;
+  }
+  .home-3d-root .panel-heading {
+    font-size: clamp(1.3rem, 5.2vw, 1.65rem);
+    margin-bottom: 8px;
+  }
+  .home-3d-root .panel-desc {
+    font-size: 12.2px;
+    line-height: 1.48;
+    margin-bottom: 12px;
+  }
+  .home-3d-root .stage-panel-actions {
+    gap: 8px;
+  }
+  .home-3d-root .stage-panel-actions .btn-primary,
+  .home-3d-root .stage-panel-actions .btn-outline {
+    padding: 9px 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .home-3d-root .stats-block {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .home-3d-root .stat-item {
+    padding: 9px 4px;
+  }
+  .home-3d-root .stat-value {
+    font-size: 1.45rem;
+    margin-bottom: 2px;
+  }
+  .home-3d-root .stat-label {
+    font-size: 8.2px;
+    letter-spacing: 0.4px;
+  }
+  .home-3d-root section.stage-captains {
+    padding: 68px 0 56px;
+  }
+  .home-3d-root .captains-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .home-3d-root .captain-card {
+    padding: 9px 7px;
   }
   .home-3d-root .captain-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
-    max-width: 220px;
+    max-width: 210px;
     width: 100%;
     justify-self: center;
   }
   .home-3d-root .captain-photo-wrap {
-    width: 54px;
-    height: 54px;
-    margin-bottom: 6px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 5px;
   }
   .home-3d-root .captain-name {
     font-size: 12px;
-    margin-bottom: 3px;
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+    margin-bottom: 2px;
   }
   .home-3d-root .captain-role {
-    font-size: 9px;
+    font-size: 8.5px;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
   }
-  .home-3d-root .hud-bottom-bar {
-    bottom: 10px;
-    padding: 4px 8px;
+  .home-3d-root .captains-cta .btn-outline {
+    padding: 9px 16px;
+    font-size: 10.5px;
+    letter-spacing: 1.2px;
   }
-  .home-3d-root .hud-dock-label {
-    display: none;
+}
+
+@media (max-height: 700px) and (max-width: 900px) {
+  .home-3d-root .captain-photo-wrap {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 4px;
   }
-  .home-3d-root .hud-dock-item {
-    padding: 5px 10px;
+  .home-3d-root .captain-card {
+    padding: 7px 6px;
+  }
+  .home-3d-root .captains-grid {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .home-3d-root .hero-num-row {
+    font-size: clamp(3.8rem, 17vw, 4.8rem);
+  }
+  .home-3d-root .hero-temren-logo {
+    height: 2.05rem;
+  }
+}
+
+@media (max-height: 660px) and (min-width: 901px) {
+  .home-3d-root .hero-cta-group .btn-primary,
+  .home-3d-root .hero-cta-group .btn-outline {
+    padding: 11px 22px;
+  }
+  .home-3d-root .captains-container {
+    padding-top: 0;
+  }
+  .home-3d-root .captains-grid {
+    margin-bottom: 16px;
+    gap: 14px;
+  }
+  .home-3d-root .captain-card {
+    padding: 16px 12px;
+  }
+  .home-3d-root .captain-photo-wrap {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 10px;
+  }
+  .home-3d-root .stage-panel {
+    padding: 20px 22px;
+  }
+  .home-3d-root .panel-heading {
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    margin-bottom: 10px;
+  }
+  .home-3d-root .panel-desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .home-3d-root .stat-item {
+    padding: 12px 10px;
+  }
+  .home-3d-root .stat-value {
+    font-size: 2rem;
   }
 }

@@ -55,8 +55,10 @@ export default function AraclarimizEng() {
               <div className="arac-card-media">
                 <span className="arac-season-badge">2025–2026</span>
                 <img
-                  src={`${base}images/2025-2026/2025-arac-images/araba-yan.jpeg`}
+                  src={`${base}images/2025-2026/2025-arac-images/araba-on.webp`}
                   alt="BAF02-METAMORF — 2025-2026 Season Vehicle"
+                  className="is-contain"
+                  decoding="async"
                 />
               </div>
               <div className="arac-card-body">
@@ -74,15 +76,16 @@ export default function AraclarimizEng() {
               <div className="arac-card-media">
                 <span className="arac-season-badge">2024–2025</span>
                 <img
-                  src={`${base}images/2024-2025/2024-2025-arac/24-25-arac.jpeg`}
+                  src={`${base}images/2024-2025/2024-2025-arac/24-25-arac.webp`}
                   alt="BAF01-KOZA — 2024-2025 Season Vehicle"
+                  decoding="async"
                 />
               </div>
               <div className="arac-card-body">
                 <span className="arac-card-era">THE FIRST STEP · ORIGIN</span>
                 <h3>BAF01-<span className="text-red">KOZA</span></h3>
                 <p>
-                  Our very first 60 kW electric race car—where our dream first met the asphalt and laid the foundation for what came next.
+                  Our very first 20 kW electric race car—where our dream first met the asphalt and laid the foundation for what came next.
                 </p>
                 <span className="arac-card-cta">VIEW VEHICLE →</span>
               </div>

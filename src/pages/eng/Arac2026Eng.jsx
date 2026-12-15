@@ -5,10 +5,9 @@ import '../Araclarimiz.css'
 const base = import.meta.env.BASE_URL
 
 const gallery2026 = [
-  { src: 'images/2025-2026/2025-arac-images/araba-yan.jpeg', label: 'Side Profile', contain: false },
-  { src: 'images/2025-2026/2025-arac-images/araba-egimli.jpeg', label: '3/4 Angle', contain: false },
-  { src: 'images/2025-2026/2025-arac-images/araba-on.png', label: 'Front View', contain: true },
-  { src: 'images/2025-2026/2025-arac-images/araba-on-1.png', label: 'Front Wing & Nose', contain: true },
+  { src: 'images/2025-2026/2025-arac-images/araba-on.webp', label: 'Front View', contain: true },
+  { src: 'images/2025-2026/2025-arac-images/araba-egimli.webp', label: '3/4 Angle', contain: true },
+  { src: 'images/2025-2026/2025-arac-images/araba-on-1.webp', label: 'Front Wing & Nose', contain: true },
 ]
 
 // ─── TECHNICAL SPECIFICATIONS ────────────────────────────────────────────────
@@ -42,10 +41,11 @@ export default function Arac2026Eng() {
               src={`${base}${activePhoto.src}`}
               alt={`BAF02-METAMORF — ${activePhoto.label}`}
               className={activePhoto.contain ? 'is-contain' : ''}
+              decoding="async"
             />
           </div>
 
-          <div className="vehicle-thumbs reveal reveal-delay-1">
+          <div className="vehicle-thumbs vehicle-thumbs--3 reveal reveal-delay-1">
             {gallery2026.map((photo, idx) => (
               <button
                 key={photo.src}

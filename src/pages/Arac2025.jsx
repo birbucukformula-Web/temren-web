@@ -1,26 +1,17 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Araclarimiz.css'
 
 const base = import.meta.env.BASE_URL
-
-const gallery2025 = [
-  { src: 'images/2024-2025/2024-2025-arac/24-25-arac.jpeg', label: 'Genel Görünüm', contain: false },
-  { src: 'images/2024-2025/2024-2025-arac/arac-buyuk.jpg', label: 'Karbon Gövde & Kokpit', contain: true },
-]
 
 // ─── TEKNİK VERİLER ──────────────────────────────────────────────────────────
 const specs2025 = [
   { key: 'Motor Tipi',     value: 'Elektrikli' },
   { key: 'Şasi',           value: 'Çelik Boru Kafes' },
   { key: 'Toplam Ağırlık', value: '250 kg' },
-  { key: 'Güç',            value: '60 kW' },
+  { key: 'Güç',            value: '20 kW' },
 ]
 
 export default function Arac2025() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const activePhoto = gallery2025[activeIndex]
-
   return (
     <div style={{ paddingTop: '80px' }}>
       <section className="season-section">
@@ -35,28 +26,10 @@ export default function Arac2025() {
 
           <div className="season-main-img reveal reveal-delay-1">
             <img
-              src={`${base}${activePhoto.src}`}
-              alt={`2024-2025 Sezonu Aracı — ${activePhoto.label}`}
-              className={activePhoto.contain ? 'is-contain' : ''}
+              src={`${base}images/2024-2025/2024-2025-arac/24-25-arac.webp`}
+              alt="BAF01-KOZA — 2024-2025 Sezonu Aracı"
+              decoding="async"
             />
-          </div>
-
-          <div className="vehicle-thumbs vehicle-thumbs--2 reveal reveal-delay-1">
-            {gallery2025.map((photo, idx) => (
-              <button
-                key={photo.src}
-                type="button"
-                className={`vehicle-thumb-btn ${idx === activeIndex ? 'active' : ''}`}
-                onClick={() => setActiveIndex(idx)}
-              >
-                <img
-                  src={`${base}${photo.src}`}
-                  alt={photo.label}
-                  className={photo.contain ? 'is-contain' : ''}
-                />
-                <span className="vehicle-thumb-label">{photo.label}</span>
-              </button>
-            ))}
           </div>
 
           <div className="season-intro-text mt-32 reveal reveal-delay-2 text-secondary" style={{ maxWidth: '820px' }}>
@@ -77,7 +50,7 @@ export default function Arac2025() {
                 GÜÇ, DENGE VE İLK ADIMIN CESARETİ
               </h3>
               <p style={{ lineHeight: '1.85' }}>
-                İlk aracımızı tasarlarken temel hedefimiz; stabiliteyi, güvenliği ve optimum performansı tek bir şaside buluşturmaktı. Elektrikli güç aktarım organlarının dinamiklerini öğrenmek ve bu teknolojiyi en verimli şekilde yola aktarmak için günlerce süren simülasyonlar gerçekleştirdik. 60 kW gücündeki elektrik motorumuzla sürdürülebilir performansı merkeze alırken, 250 kg’lık toplam ağırlığımız ve dayanıklı çelik boru kafes şasimizle güvenlikten ödün vermeden çevik bir yapı kurguladık. Her bir kaynak izinde, her bir cıvatanın sıkılığında koca bir ekibin ortak aklı yatıyor.
+                İlk aracımızı tasarlarken temel hedefimiz; stabiliteyi, güvenliği ve optimum performansı tek bir şaside buluşturmaktı. Elektrikli güç aktarım organlarının dinamiklerini öğrenmek ve bu teknolojiyi en verimli şekilde yola aktarmak için günlerce süren simülasyonlar gerçekleştirdik. 20 kW gücündeki elektrik motorumuzla sürdürülebilir performansı merkeze alırken, 250 kg’lık toplam ağırlığımız ve dayanıklı çelik boru kafes şasimizle güvenlikten ödün vermeden çevik bir yapı kurguladık. Her bir kaynak izinde, her bir cıvatanın sıkılığında koca bir ekibin ortak aklı yatıyor.
               </p>
             </div>
 

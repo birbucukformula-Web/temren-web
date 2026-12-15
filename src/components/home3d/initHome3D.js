@@ -61,6 +61,7 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
   const wordTemren = $('#word-temren')
   const heroSub = $('#hero-sub')
   const heroCtas = $('#hero-ctas')
+  const scrollIndicator = $('#scroll-indicator')
   const heroLines = $('#hero-lines')
 
   // Content Stage Layers
@@ -76,6 +77,7 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
   const fscrollRedTrail = $('#fscroll-red-trail')
   const fscrollCarThumb = $('#fscroll-car-thumb')
   const fscrollAfterburner = $('#fscroll-afterburner')
+  const fscrollTrackChevrons = $('#fscroll-track-chevrons')
 
   const getTrackMaxScroll = () =>
     Math.max(
@@ -94,16 +96,59 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
     cleanups.push(() => target.removeEventListener(event, handler, options))
   }
 
+  // Smooth cubic programmatic scroll (cancels cleanly on user wheel/touch or unmount)
+  let activeScrollAnimId = 0
+
+  function cancelProgrammaticScroll() {
+    if (activeScrollAnimId) {
+      cancelAnimationFrame(activeScrollAnimId)
+      activeScrollAnimId = 0
+    }
+  }
+
+  addListener(window, 'wheel', cancelProgrammaticScroll, { passive: true })
+  addListener(window, 'touchstart', cancelProgrammaticScroll, { passive: true })
+  cleanups.push(cancelProgrammaticScroll)
+
+  function smoothScrollTo(targetY, durationMs = 760) {
+    cancelProgrammaticScroll()
+    const startY = window.scrollY || window.pageYOffset || 0
+    const clampedTarget = clamp(targetY, 0, getDocMaxScroll())
+    const distance = clampedTarget - startY
+    if (Math.abs(distance) < 1) return
+
+    const startTime = performance.now()
+    const step = (now) => {
+      const t = Math.min(1, (now - startTime) / durationMs)
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+      window.scrollTo(0, startY + distance * eased)
+      if (t < 1) {
+        activeScrollAnimId = requestAnimationFrame(step)
+      } else {
+        activeScrollAnimId = 0
+      }
+    }
+    activeScrollAnimId = requestAnimationFrame(step)
+  }
+
   // Dock button smooth scroll navigation
   dockItems.forEach((btn) => {
     addListener(btn, 'click', () => {
       const targetProgress = parseFloat(btn.getAttribute('data-target') || '0')
-      window.scrollTo({
-        top: targetProgress * getTrackMaxScroll(),
-        behavior: 'smooth',
-      })
+      smoothScrollTo(targetProgress * getTrackMaxScroll(), 760)
     })
   })
+
+  // Start-Grid Scroll Callout button
+  if (scrollIndicator) {
+    addListener(scrollIndicator, 'mousedown', (e) => {
+      e.preventDefault()
+    })
+    addListener(scrollIndicator, 'click', (e) => {
+      e.preventDefault()
+      smoothScrollTo(0.39 * getTrackMaxScroll(), 780)
+    })
+  }
 
   // Interactive Custom Formula Car Scrollbar (Click & Drag to Drive!)
   if (formulaScrollbar && fscrollTrack && fscrollCarThumb) {
@@ -114,11 +159,12 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
       const thumbH = fscrollCarThumb.offsetHeight || 56
       const maxTravel = Math.max(1, rect.height - thumbH)
       const ratio = clamp((clientY - rect.top - thumbH * 0.5) / maxTravel, 0, 1)
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
-      window.scrollTo(0, ratio * maxScroll)
+      window.scrollTo(0, ratio * getDocMaxScroll())
     }
 
     addListener(formulaScrollbar, 'pointerdown', (e) => {
+      if (e.target && e.target.closest && e.target.closest('#scroll-indicator')) return
+      cancelProgrammaticScroll()
       isDraggingScrollbar = true
       fscrollCarThumb.classList.add('dragging')
       try {
@@ -1561,6 +1607,17 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
     return camera.position.clone().add(dir.multiplyScalar(distance))
   }
 
+  function getDotExactWheelScale(targetDepthZ = 4.2) {
+    if (!dotAnchor) return 0.145
+    const rect = dotAnchor.getBoundingClientRect()
+    const desiredPx = Math.max(14, Math.min(rect.width, rect.height))
+    const camDist = Math.max(1.0, camera.position.z - targetDepthZ)
+    const vFovRad = (camera.fov * Math.PI) / 180
+    const visibleWorldHeight = 2 * camDist * Math.tan(vFovRad * 0.5)
+    const desiredWorldDiam = (desiredPx / Math.max(1, window.innerHeight)) * visibleWorldHeight
+    return clamp(desiredWorldDiam / 0.9, 0.06, 0.24)
+  }
+
   // ======================================================================
   // SCROLL TIMELINE & ANIMATION LOOP (60fps Smooth Lerp)
   // ======================================================================
@@ -1961,10 +2018,12 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
     const morphToWheelT = smoothstep(0.01, 0.17, p)
     const wheelToCarT = smoothstep(0.17, 0.29, p)
     const heroExitT = smoothstep(0.01, 0.14, p)
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight)
+    const portraitT = clamp((1.05 - aspect) / 0.58, 0, 1)
 
     // 1. Update Hero DOM ("1 . 5 ADANA TEMREN")
     if (digit1 && digit5) {
-      const splitOffset = heroExitT * 360
+      const splitOffset = heroExitT * lerp(360, 180, portraitT)
       const digitAlpha = 1 - heroExitT
       digit1.style.transform = `translate3d(${-splitOffset.toFixed(1)}px, 0, 0)`
       digit1.style.opacity = digitAlpha.toFixed(3)
@@ -2004,15 +2063,19 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
     }
 
     // 2. Apply Content Stages (BTR01-Tuğrul, Formula Student & Motorsporları, 2026-2027 Captains)
-    applyStageState(stageCar, 0.28, 0.35, 0.47, 0.53, p, -75, 25)
-    applyStageState(stageAbout, 0.53, 0.6, 0.69, 0.74, p, 75, 25)
+    const stageSlideX = lerp(75, 28, portraitT)
+    applyStageState(stageCar, 0.28, 0.35, 0.47, 0.53, p, -stageSlideX, 25)
+    applyStageState(stageAbout, 0.53, 0.6, 0.69, 0.74, p, stageSlideX, 25)
     applyStageState(stageCaptains, 0.74, 0.8, 0.85, 0.9, p, 0, 40)
 
-    // 3. Update Bottom HUD Dock & Custom Right-Edge Formula Car Scrollbar
+    // 3. Update Bottom HUD Dock & Custom Right-Edge Formula Car Scrollbar + Start-Grid Cue
     const activeChapter = p < 0.28 ? 0 : p < 0.53 ? 1 : p < 0.75 ? 2 : 3
     dockItems.forEach((btn, idx) => {
       btn.classList.toggle('active', idx === activeChapter)
     })
+
+    const cueExit = smoothstep(0.008, 0.075, p)
+    const cueAlpha = 1 - cueExit
 
     if (fscrollTrack && fscrollCarThumb && fscrollRedTrail) {
       const trackH = fscrollTrack.clientHeight || 500
@@ -2021,7 +2084,16 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
       const rawScrollRatio = clamp((window.scrollY || 0) / getDocMaxScroll(), 0, 1)
       const displayRatio = rawScrollRatio
 
-      const carTopPx = displayRatio * maxTravel
+      // Launch-control double engine rev pulse while waiting on the Start Grid
+      const idleWeight = fscrollCarThumb.classList.contains('dragging')
+        ? 0
+        : 1 - smoothstep(0.002, 0.025, displayRatio)
+      const revWave =
+        Math.pow(Math.max(0, Math.sin(elapsed * 3.1)), 4) +
+        0.65 * Math.pow(Math.max(0, Math.sin(elapsed * 3.1 - 0.85)), 4)
+      const idleNudgePx = idleWeight * revWave * 5.0
+
+      const carTopPx = displayRatio * maxTravel + idleNudgePx
       const trailHeightPx = Math.min(trackH, carTopPx + 14)
 
       fscrollCarThumb.style.top = `${carTopPx.toFixed(1)}px`
@@ -2029,10 +2101,29 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
       fscrollRedTrail.style.height = `${trailHeightPx.toFixed(1)}px`
 
       if (fscrollAfterburner) {
-        const flameScale = clamp(0.4 + scrollVelocity * 0.55, 0.4, 2.2)
-        const flameAlpha = clamp(0.25 + scrollVelocity * 0.4, 0.25, 1.0)
+        const flameScale = clamp(
+          0.4 + scrollVelocity * 0.55 + idleWeight * revWave * 0.95,
+          0.4,
+          2.2
+        )
+        const flameAlpha = clamp(
+          0.25 + scrollVelocity * 0.4 + idleWeight * revWave * 0.65,
+          0.25,
+          1.0
+        )
         fscrollAfterburner.style.opacity = flameAlpha.toFixed(2)
         fscrollAfterburner.style.transform = `translateX(-50%) scaleY(${flameScale.toFixed(2)})`
+      }
+
+      if (fscrollTrackChevrons) {
+        fscrollTrackChevrons.style.opacity = cueAlpha.toFixed(3)
+      }
+
+      if (scrollIndicator) {
+        scrollIndicator.style.opacity = cueAlpha.toFixed(3)
+        scrollIndicator.style.pointerEvents = cueAlpha > 0.25 ? 'auto' : 'none'
+        scrollIndicator.style.transform =
+          cueExit > 0.001 ? `translate3d(0, ${(cueExit * 18).toFixed(1)}px, 0)` : 'none'
       }
     }
 
@@ -2068,8 +2159,10 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
       (turn1EntryBend * 0.85 - chicaneTransitionBend * 1.15 + turn3ExitBend * 0.75) *
       (1 - finaleCornerT)
 
-    const sectionTrackX = stage2T * 1.85 - stage3T * 1.85 + stage4T * 0.25
-    const trackOriginX = lerp(sectionTrackX, -1.65, finaleCornerT)
+    const lateralSpread = lerp(1.85, 0.22, portraitT)
+    const sectionTrackX =
+      stage2T * lateralSpread - stage3T * lateralSpread + stage4T * lerp(0.25, 0.0, portraitT)
+    const trackOriginX = lerp(sectionTrackX, lerp(-1.65, -1.15, portraitT), finaleCornerT)
     const baseCarZ = lerp(-3.2, 0.15, wheelToCarT)
 
     const sectionCarYaw =
@@ -2112,22 +2205,37 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
     const frontSteerYaw = cornerTransitionBend * 0.38 + curveSteer * 1.65
     wheelFR.rotation.y = frontSteerYaw
 
+    const mobileStageCardLift = portraitT * (stage2T + stage3T)
+    const mobileCaptainsLift = portraitT * stage4T
     const camX =
-      (stage2T * 0.35 - stage3T * 0.35 + stage4T * 0.2) * (1 - finaleCornerT) +
-      finaleCornerT * 0.25
+      (stage2T * 0.35 - stage3T * 0.35 + stage4T * 0.2) *
+        (1 - portraitT * 0.8) *
+        (1 - finaleCornerT) +
+      finaleCornerT * lerp(0.25, 0.35, portraitT)
     const camY =
       lerp(1.45, 1.38, wheelToCarT) +
       (stage2T + stage3T) * 0.18 +
       stage4T * 0.12 +
-      finaleCornerT * 0.32
+      finaleCornerT * 0.32 +
+      mobileStageCardLift * 0.28 +
+      finaleCornerT * portraitT * 0.25
     const camZ =
-      lerp(7.2, 6.45, wheelToCarT) - (stage2T + stage3T) * 0.1 - finaleCornerT * 0.25
+      lerp(7.2, 6.45, wheelToCarT) -
+      (stage2T + stage3T) * 0.1 -
+      finaleCornerT * 0.25 +
+      portraitT * wheelToCarT * 3.35 +
+      portraitT * finaleCornerT * 1.15
     camera.position.set(camX, camY, camZ)
     camera.lookAt(
-      lerp(targetCarX * 0.52, 0.55, finaleCornerT),
-      lerp(0.65 - stage4T * 0.42, -0.32, finaleCornerT),
+      lerp(targetCarX * 0.52, lerp(0.55, 0.35, portraitT), finaleCornerT),
+      lerp(
+        0.65 - stage4T * 0.42 - mobileStageCardLift * 0.78 + mobileCaptainsLift * 0.22,
+        lerp(-0.32, -0.85, portraitT),
+        finaleCornerT
+      ),
       lerp(-0.35 * (stage2T + stage3T), -6.2, finaleCornerT)
     )
+    camera.updateMatrixWorld()
 
     // 5. "1.5" DOT-SIZED TIRE -> 3D SPINNING TIRE -> CAR FRONT WHEEL
     const dotWorldPos = getDot3DPosition(4.2)
@@ -2143,9 +2251,12 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
     )
     targetSocketQuat.multiply(steerQuat)
 
+    const dotBaseScale = getDotExactWheelScale(4.2)
+    const showcaseWheelScale = lerp(1.22, 0.8, portraitT)
+
     if (p <= 0.17) {
       morphWheel.position.lerpVectors(dotWorldPos, centerShowPos, morphToWheelT)
-      const s = lerp(0.145, 1.22, morphToWheelT)
+      const s = lerp(dotBaseScale, showcaseWheelScale, morphToWheelT)
       morphWheel.scale.set(s, s, s)
       morphWheel.rotation.set(
         lerp(0, 0.18, morphToWheelT),
@@ -2154,7 +2265,7 @@ export function initHome3D({ rootEl, canvasHostEl, baseUrl = '/' }) {
       )
     } else {
       morphWheel.position.lerpVectors(centerShowPos, targetSocketWorldPos, wheelToCarT)
-      const s = lerp(1.22, 1.0, wheelToCarT)
+      const s = lerp(showcaseWheelScale, 1.0, wheelToCarT)
       morphWheel.scale.set(s, s, s)
 
       const showcaseEuler = new THREE.Euler(0.18, 0.52, 0)

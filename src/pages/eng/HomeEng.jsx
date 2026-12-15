@@ -17,6 +17,8 @@ const stats = [
 const content = {
   scrollbarTitle: 'Drag or click to scroll',
   scrollbarAria: 'Page Scroll Vehicle',
+  scrollHint: 'SCROLL TO EXPLORE',
+  scrollAria: 'Scroll down to explore',
   hudAria: 'Chapter Navigation',
   chapters: [
     { index: '01', label: 'TEMREN',       target: '0',    title: '01 // 1.5 Adana Temren' },

@@ -49,7 +49,7 @@ export default function FormulaStudent() {
             {/* SAĞ: GÖRSEL */}
             <div className="fs-info-img-box reveal reveal-delay-1">
               <img 
-                src={`${import.meta.env.BASE_URL}images/2024-2025/galeri/fs25-2/formula_students.jpg`} 
+                src={`${import.meta.env.BASE_URL}images/2024-2025/galeri/fs25-2/formula_students.webp`} 
                 alt="Formula Student Takımı" 
                 className="fs-info-img"
               />

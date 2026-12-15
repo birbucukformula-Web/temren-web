@@ -345,6 +345,7 @@ function MemberCard({ name, role, photo, linkedin, isCaptain, description, short
               src={`${base}${photo}`}
               alt={name}
               loading="lazy"
+              decoding="async"
               onError={e => {
                 e.target.style.display = 'none'
                 if (e.target.nextSibling) e.target.nextSibling.style.display = 'flex'

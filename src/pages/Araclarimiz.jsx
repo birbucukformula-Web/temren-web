@@ -55,8 +55,10 @@ export default function Araclarimiz() {
               <div className="arac-card-media">
                 <span className="arac-season-badge">2025–2026</span>
                 <img
-                  src={`${base}images/2025-2026/2025-arac-images/araba-yan.jpeg`}
+                  src={`${base}images/2025-2026/2025-arac-images/araba-on.webp`}
                   alt="BAF02-METAMORF — 2025-2026 Sezonu Aracı"
+                  className="is-contain"
+                  decoding="async"
                 />
               </div>
               <div className="arac-card-body">
@@ -74,15 +76,16 @@ export default function Araclarimiz() {
               <div className="arac-card-media">
                 <span className="arac-season-badge">2024–2025</span>
                 <img
-                  src={`${base}images/2024-2025/2024-2025-arac/24-25-arac.jpeg`}
+                  src={`${base}images/2024-2025/2024-2025-arac/24-25-arac.webp`}
                   alt="BAF01-KOZA — 2024-2025 Sezonu Aracı"
+                  decoding="async"
                 />
               </div>
               <div className="arac-card-body">
                 <span className="arac-card-era">İLK ADIM · BAŞLANGIÇ</span>
                 <h3>BAF01-<span className="text-red">KOZA</span></h3>
                 <p>
-                  Hayalimizi asfalta indirdiğimiz, 60 kW elektrik motorlu ilk göz ağrımız ve geleceğimizin temeli.
+                  Hayalimizi asfalta indirdiğimiz, 20 kW elektrik motorlu ilk göz ağrımız ve geleceğimizin temeli.
                 </p>
                 <span className="arac-card-cta">ARACI İNCELE →</span>
               </div>

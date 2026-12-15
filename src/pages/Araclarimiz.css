@@ -77,6 +77,11 @@
   transition: transform 0.5s ease;
 }
 
+.arac-card-media img.is-contain {
+  object-fit: contain;
+  padding: 14px;
+}
+
 .arac-showcase-card:hover .arac-card-media img {
   transform: scale(1.05);
 }
@@ -232,6 +237,7 @@
 
 .season-main-img {
   width: 100%;
+  max-width: 780px;
   border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
@@ -244,15 +250,15 @@
 .season-main-img img {
   width: 100%;
   height: auto;
-  max-height: 600px;
+  max-height: 440px;
   object-fit: cover;
   display: block;
 }
 
 .season-main-img img.is-contain {
-  height: 540px;
+  height: 420px;
   object-fit: contain;
-  padding: 20px;
+  padding: 18px;
 }
 
 /* ── ARAÇ ÇOK AÇILI GALERİ THUMBNAİLLERİ ─────────────────────────────────── */
@@ -261,6 +267,11 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
   margin-top: 16px;
+  max-width: 780px;
+}
+
+.vehicle-thumbs--3 {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .vehicle-thumbs--2 {
@@ -573,8 +584,16 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .vehicle-thumbs--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .season-main-img img {
+    max-height: 340px;
+  }
+
   .season-main-img img.is-contain {
-    height: 380px;
+    height: 320px;
   }
 }
 
@@ -601,7 +620,11 @@
     padding: 24px;
   }
 
+  .season-main-img img {
+    max-height: 260px;
+  }
+
   .season-main-img img.is-contain {
-    height: 280px;
+    height: 240px;
   }
 }

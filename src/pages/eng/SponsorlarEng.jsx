@@ -1,16 +1,15 @@
-// Sponsors page — Season tabs (2026-2027 / 2025-2026) and sponsor tiers
+// Sponsors page — 2025-2026 season and sponsor tiers
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import '../Sponsorlar.css'
 
 const base = import.meta.env.BASE_URL
 const base2627 = `${base}images/2026-2027/sponsor/`
-const base2526 = `${base}images/2025-2026/sponsor-images/`
 
 const seasonsData = {
-  '2026-2027': {
-    label: '2026–2027',
-    meta: '1.5 Adana Temren · 2026–2027 Season Supporters',
+  '2025-2026': {
+    label: '2025–2026',
+    meta: '1.5 Adana Temren · 2025–2026 Season Supporters',
     tiers: [
       {
         label: 'GOLD SPONSOR',
@@ -94,67 +93,9 @@ const seasonsData = {
       },
     ],
   },
-  '2025-2026': {
-    label: '2025–2026',
-    meta: '1.5 Adana Formula Student · 2025–2026 Season Archive',
-    tiers: [
-      {
-        label: 'GOLD SPONSOR',
-        icon: '🥇',
-        cls: 'tier-gold',
-        sponsors: [
-          { name: 'Avioni',    logo: `${base2526}avioni_logo.png`,    href: 'https://avionitech.com/' },
-          { name: 'OnPlus',    logo: `${base2526}onplus-sitelogo.png`,href: 'https://www.onplus.com.tr/' },
-          { name: 'Germaksan', logo: `${base2526}germaksan-logo.jpg`, href: 'https://germaksan.com.tr/' },
-          { name: 'NoktaDil',  logo: `${base2526}noktadil-logo.jpg`,  href: 'https://www.noktadil.com.tr/' },
-        ],
-      },
-      {
-        label: 'SILVER SPONSOR',
-        icon: '🥈',
-        cls: 'tier-silver',
-        sponsors: [
-          { name: 'Boğaziçi Yazılım', logo: `${base2526}boazici-yazilim-logo.png`, href: 'https://www.bogaziciyazilim.com/' },
-          { name: 'Cubicl',           logo: `${base2526}cubicl-logo.png`,          href: 'https://cubicl.io/tr' },
-          { name: 'Makersan',         logo: `${base2526}makersan-logo.jpeg`,       href: 'https://www.makersan.com.tr/' },
-          { name: 'Ateks',            logo: `${base2526}ateks-logo.png`,           href: 'https://www.ateks.international/anasayfa-muhendislik' },
-          { name: 'Şifa Ana',         logo: `${base2526}sifaana-logo.png`,         href: 'https://www.sifaana.com.tr/' },
-          { name: 'Petka',            logo: `${base2526}petka-logo.png`,           href: 'https://www.petkakalip.com.tr/' },
-        ],
-      },
-      {
-        label: 'BRONZE SPONSOR',
-        icon: '🥉',
-        cls: 'tier-bronze',
-        sponsors: [
-          { name: 'ORS',        logo: `${base2526}ors-logo.png`,  href: 'https://www.ors.com.tr/' },
-          { name: 'Beauty Max', logo: `${base2526}beautymax.jpg` },
-        ],
-      },
-      {
-        label: 'SUPPORTING SPONSOR',
-        icon: '🤝',
-        cls: 'tier-other',
-        sponsors: [
-          { name: 'MSA',              logo: `${base2526}MSA-logo.png`,         href: 'https://msaglobalgumruk.com/' },
-          { name: 'Acımak',           logo: `${base2526}acimak-logo.png`,      href: 'https://www.acimak.com.tr/' },
-          { name: 'Cebeci',           logo: `${base2526}cebeci-logo.png` },
-          { name: 'Temsa',            logo: `${base2526}temsa.png`,            href: 'https://www.temsa.com/tr/' },
-          { name: 'Tasargem',         logo: `${base2526}tasargem-logo.png`,    href: 'https://tasargem.com/' },
-          { name: 'Şanal Petrol',     logo: `${base2526}sanalpetrol-logo.png` },
-          { name: 'Aslan Çelik Boru', logo: `${base2526}aslancelik-logo.jpg`,  href: 'https://www.aslancelikboru.com/' },
-          { name: 'Şef Kebap',        logo: `${base2526}sefkebap-logo.png`,    href: 'https://www.sefkebap.com/' },
-          { name: 'Groseri',          logo: `${base2526}groseri-logo.png`,     href: 'https://www.groseri.com.tr/' },
-          { name: 'Dimes',            logo: `${base2526}dimes-logo.png`,       href: 'https://www.dimes.com.tr/' },
-          { name: 'Han Kahve',        logo: `${base2526}hankahve-logo.jpg`,    href: 'https://hankurukahvecisi.com/' },
-          { name: 'Bilgehan Mak',     logo: `${base2526}bilgehanmak.png`,      href: 'https://www.bilgehanltd.com/' },
-        ],
-      },
-    ],
-  },
 }
 
-const seasonKeys = ['2026-2027', '2025-2026']
+const seasonKeys = ['2025-2026']
 
 const benefits = [
   { icon: '📢', text: 'Logo visibility on the vehicle' },
@@ -172,6 +113,7 @@ function SponsorCard({ s, size }) {
         src={s.logo}
         alt={s.name}
         loading="lazy"
+        decoding="async"
         onError={e => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'block' }}
       />
       <span className="sponsor-name-fallback" style={{ display: 'none' }}>{s.name}</span>
@@ -200,7 +142,7 @@ function SponsorCard({ s, size }) {
 }
 
 export default function SponsorlarEng() {
-  const [activeSeason, setActiveSeason] = useState('2026-2027')
+  const [activeSeason, setActiveSeason] = useState('2025-2026')
   const currentSeason = seasonsData[activeSeason]
 
   return (
