@@ -65,7 +65,7 @@ const seasonsData = {
               },
               {
                 name: 'Batuhan Koç',
-                role: 'Powertrain Unit Leader',
+                role: 'Drivetrain Unit Leader',
                 photo: `${base2627}batuhan-koc.jpg`,
                 linkedin: 'https://www.linkedin.com/in/batuhankoc01/',
               },

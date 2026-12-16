@@ -65,7 +65,7 @@ const seasonsData = {
               },
               {
                 name: 'Batuhan Koç',
-                role: 'Güç Aktarma Sistemleri Birim Lideri',
+                role: 'Aktarma Organları Birim Lideri',
                 photo: `${base2627}batuhan-koc.jpg`,
                 linkedin: 'https://www.linkedin.com/in/batuhankoc01/',
               },
