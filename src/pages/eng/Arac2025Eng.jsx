@@ -19,9 +19,12 @@ export default function Arac2025Eng() {
           <Link to="/araclarimiz" className="season-back-link">← BACK TO VEHICLES</Link>
 
           <div className="season-title-box reveal">
-            <p className="section-label">// 2024–2025 SEASON · ORIGIN</p>
+            <p className="section-label">// CHAPTER I · THE COCOON · 2024–2025</p>
             <h2>BAF01-<span className="text-red">KOZA</span></h2>
-            <p className="season-subtitle-tag">1.5 ADANA FORMULA STUDENT</p>
+            <p className="season-subtitle-tag">FIRST CAR · FIRST IDENTITY · 1.5 ADANA FORMULA STUDENT</p>
+            <blockquote className="vehicle-chapter-quote">
+              “The cocoon was a beginning. <span>Not our limits.</span>”
+            </blockquote>
           </div>
 
           <div className="season-main-img reveal reveal-delay-1">

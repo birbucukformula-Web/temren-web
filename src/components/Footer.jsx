@@ -53,6 +53,14 @@ export default function Footer() {
           <p className="footer-tagline">
             {isEnglish ? "Çukurova's Motorsports & Formula Student Team" : "Çukurova'nın Motorsporları ve Formula Student Takımı"}
           </p>
+          <p className="footer-motto">
+            {isEnglish
+              ? "Rooted in our past, driven by engineering, aimed at the future."
+              : "Köklerimiz geçmişte, aklımız mühendislikte, istikametimiz gelecekte."}
+          </p>
+          <span className="footer-standard">
+            {isEnglish ? "// NOT A NEW SEASON; A NEW STANDARD." : "// YENİ BİR SEZON DEĞİL; YENİ BİR STANDART."}
+          </span>
         </div>
 
         {/* ── HIZLI LİNKLER ───────────────────────────────────────────────── */}

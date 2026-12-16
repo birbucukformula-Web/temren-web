@@ -19,9 +19,12 @@ export default function Arac2025() {
           <Link to="/araclarimiz" className="season-back-link">← ARAÇLARIMIZA DÖN</Link>
 
           <div className="season-title-box reveal">
-            <p className="section-label">// 2024–2025 SEZONU · İLK ADIM</p>
+            <p className="section-label">// CHAPTER I · THE COCOON · 2024–2025</p>
             <h2>BAF01-<span className="text-red">KOZA</span></h2>
-            <p className="season-subtitle-tag">1.5 ADANA FORMULA STUDENT</p>
+            <p className="season-subtitle-tag">FIRST CAR · FIRST IDENTITY · 1.5 ADANA FORMULA STUDENT</p>
+            <blockquote className="vehicle-chapter-quote">
+              “Koza bir başlangıçtı. <span>Sınırlarımız değil.</span>”
+            </blockquote>
           </div>
 
           <div className="season-main-img reveal reveal-delay-1">

@@ -235,6 +235,22 @@
   margin-top: 12px;
 }
 
+.vehicle-chapter-quote {
+  margin: 22px 0 0;
+  padding: 12px 0 12px 18px;
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 780px;
+}
+
+.vehicle-chapter-quote span {
+  color: var(--accent);
+}
+
 .season-main-img {
   width: 100%;
   max-width: 780px;
@@ -366,12 +382,31 @@
 /* ── TUĞRUL KUŞU BİLGİ NOTU ──────────────────────────────────────────────── */
 .tugrul-myth-note {
   margin-top: 28px;
-  padding: 20px 24px;
-  background: rgba(232, 0, 13, 0.06);
+  padding: 22px 26px;
+  background: linear-gradient(135deg, rgba(232, 0, 13, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
-  border-radius: 8px;
-  max-width: 800px;
+  border-radius: 10px;
+  max-width: 860px;
+}
+
+.tugrul-myth-note--emblem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.tugrul-myth-note-body {
+  flex: 1;
+}
+
+.tugrul-bird-emblem {
+  width: 96px;
+  height: auto;
+  flex-shrink: 0;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 18px rgba(232, 0, 13, 0.35));
 }
 
 .tugrul-myth-note-title {
@@ -618,6 +653,16 @@
 
   .glass-text-box {
     padding: 24px;
+  }
+
+  .tugrul-myth-note--emblem {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .tugrul-bird-emblem {
+    width: 72px;
   }
 
   .season-main-img img {

@@ -28,21 +28,21 @@ const content = {
   ],
   heroBadge: 'MOTORSPORT & ADVANCED VEHICLE ENGINEERING',
   heroSub:
-    'From our workshop in Çukurova to motorsports and Formula Student tracks. New system, new structure, one mission: ascend higher.',
+    'Rooted in our past, driven by engineering, aimed at the future. More than a name: a character, a culture, a direction.',
   heroCta1: 'OUR VEHICLES →',
   heroCta2: 'OUR STORY',
-  carLabel: '// 2026–2027 · BTR01-TUĞRUL',
+  carLabel: '// 2026–2027 · REBORN BY DESIGN · BTR01-TUĞRUL',
   carHeadingLine1: 'Breaking the Cocoon.',
   carHeadingLine2: 'Ascending Higher.',
   carDesc:
-    'What began with BAF01-Koza evolved into a major transformation through BAF02-Metamorf. With our renewed identity 1.5 Adana Temren and BTR01-Tuğrul, the symbol of our rebirth, a new era begins.',
+    'A cocoon could never contain a whole sky. Transformation was a process; rebirth was a choice. With our renewed identity 1.5 Adana Temren and BTR01-Tuğrul, the symbol of our rebirth, a new standard begins.',
   carCtaPrimary: 'EXPLORE BTR01-TUĞRUL →',
   carCtaSecondary: 'ALL VEHICLES',
-  fsLabel: '// FORMULA STUDENT & MOTORSPORTS',
-  fsHeadingPrefix: 'Engineering’s Ultimate Test On the ',
-  fsHeadingAccent: 'Track',
+  fsLabel: '// OUR CHARACTER · OPEX & MOTORSPORTS',
+  fsHeadingPrefix: 'Not Just a Track, a ',
+  fsHeadingAccent: 'Philosophy',
   fsDesc:
-    'Formula Student is an international engineering competition where university students worldwide design, manufacture, and race single-seat formula cars. As 1.5 Adana Temren, we move forward not merely as a Formula Student team, but as a motorsports team with Formula Student holding a strong place at the heart of our vision.',
+    'Formula Student is our primary arena, yet what defines us is not the track—it is the character of motorsports. We are a multidisciplinary engineering and technology team uniting performance, precision, efficiency, and Operational Excellence (OpEx).',
   captainsLabel: '// 2026–2027 TEAM CAPTAINS',
   captainsCta: 'MEET THE FULL TEAM →',
 }

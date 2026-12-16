@@ -15,7 +15,7 @@ export default function AraclarimizEng() {
             FROM COCOON TO ASCENT<br /><span className="text-red">OUR VEHICLES</span>
           </h1>
           <p className="text-secondary araclar-manifesto reveal reveal-delay-2">
-            We are closing one chapter and launching a new era designed by our own will. What began as our first bold step with <strong>BAF01-KOZA</strong> as the 1.5 Adana Formula Team evolved during <strong>BAF02-METAMORF</strong> into a transformation that rebuilt our engineering culture and organization from the ground up. With the metamorphosis season complete, we break out of the cocoon—moving forward not merely as a Formula Student team, but as a motorsports team with Formula Student at the heart of its vision. With our renewed identity <strong>1.5 Adana Temren</strong> and <strong>BTR01-TUĞRUL</strong>, the symbol of our rebirth, it is time to rise.
+            <strong>The cocoon broke. Metamorphosis is complete. We are reborn.</strong> A cocoon could never contain a whole sky. What began as our first step with <strong>BAF01-KOZA</strong> evolved during <strong>BAF02-METAMORF</strong> into a transformation that redesigned our engineering culture and system from the ground up. Today, with our renewed identity <strong>1.5 Adana Temren</strong> and <strong>BTR01-TUĞRUL</strong>, the symbol of our rebirth, we set a new standard.
           </p>
 
           <div className="araclar-cards-grid reveal reveal-delay-3">
@@ -41,10 +41,10 @@ export default function AraclarimizEng() {
                 </div>
               </div>
               <div className="arac-card-body">
-                <span className="arac-card-era">1.5 ADANA TEMREN · THE ASCENT</span>
+                <span className="arac-card-era">CHAPTER III · THE ASCENT · REBIRTH</span>
                 <h3>BTR01-<span className="text-red">TUĞRUL</span></h3>
                 <p>
-                  The symbol of our rebirth and our ascent into a new era—our first landmark creation as 1.5 Adana Temren.
+                  A cocoon could never contain a whole sky. Our first landmark creation after rebirth—with it, we ascend to the skies.
                 </p>
                 <span className="arac-card-cta">EXPLORE DETAILS →</span>
               </div>
@@ -62,10 +62,10 @@ export default function AraclarimizEng() {
                 />
               </div>
               <div className="arac-card-body">
-                <span className="arac-card-era">METAMORPHOSIS SEASON · E01</span>
+                <span className="arac-card-era">CHAPTER II · METAMORPHOSIS · E01</span>
                 <h3>BAF02-<span className="text-red">METAMORF</span></h3>
                 <p>
-                  The transformation machine that redefined our engineering culture, featuring an 80 kW electric powertrain and full aero package.
+                  That season meant far more than a vehicle: with an 80 kW electric powertrain and aero package, we redesigned our engineering culture from scratch.
                 </p>
                 <span className="arac-card-cta">VIEW VEHICLE →</span>
               </div>
@@ -82,10 +82,10 @@ export default function AraclarimizEng() {
                 />
               </div>
               <div className="arac-card-body">
-                <span className="arac-card-era">THE FIRST STEP · ORIGIN</span>
+                <span className="arac-card-era">CHAPTER I · THE COCOON · ORIGIN</span>
                 <h3>BAF01-<span className="text-red">KOZA</span></h3>
                 <p>
-                  Our very first 20 kW electric race car—where our dream first met the asphalt and laid the foundation for what came next.
+                  The cocoon was a beginning, not our limits. Our very first 20 kW electric race car—first car, first identity.
                 </p>
                 <span className="arac-card-cta">VIEW VEHICLE →</span>
               </div>

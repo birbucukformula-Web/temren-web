@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import './Araclarimiz.css'
 
+const base = import.meta.env.BASE_URL
+
 const highlights2027 = [
   { key: 'Araç Kodu', value: 'BTR01-TUĞRUL' },
   { key: 'Sezon', value: '2026–2027' },
@@ -16,9 +18,12 @@ export default function Arac2027() {
           <Link to="/araclarimiz" className="season-back-link">← ARAÇLARIMIZA DÖN</Link>
 
           <div className="season-title-box reveal">
-            <p className="section-label">// 2026–2027 SEZONU · THE ASCENT</p>
+            <p className="section-label">// CHAPTER III · THE ASCENT · 2026–2027</p>
             <h2>BTR01-<span className="text-red">TUĞRUL</span></h2>
-            <p className="season-subtitle-tag">YENİDEN DOĞUŞUN SİMGESİ · 1.5 ADANA TEMREN</p>
+            <p className="season-subtitle-tag">REBORN BY DESIGN · THE SYMBOL OF REBIRTH · 1.5 ADANA TEMREN</p>
+            <blockquote className="vehicle-chapter-quote">
+              “Dönüşüm bir süreçti; <span>yeniden doğuş ise bir karar.</span> Bir kozanın sınırlarına, bir gökyüzü sığdıramazdık.”
+            </blockquote>
           </div>
 
           <div className="season-main-img is-assembly-placeholder reveal reveal-delay-1">
@@ -74,11 +79,19 @@ export default function Arac2027() {
             </p>
           </div>
 
-          <div className="tugrul-myth-note reveal reveal-delay-2">
-            <div className="tugrul-myth-note-title">// TUĞRUL KUŞU BİLGİ NOTU</div>
-            <p>
-              Türk mitolojisinde yeniden doğuşu ve ölümsüzlüğü simgeler. BTR01-Tuğrul, 1.5 Adana Temren’in yeniden doğuşunun ve yeni çağa yükselişinin sembolüdür.
-            </p>
+          <div className="tugrul-myth-note tugrul-myth-note--emblem reveal reveal-delay-2">
+            <div className="tugrul-myth-note-body">
+              <div className="tugrul-myth-note-title">// TUĞRUL KUŞU BİLGİ NOTU · THE SYMBOL OF REBIRTH</div>
+              <p>
+                Türk mitolojisinde yeniden doğuşu ve ölümsüzlüğü simgeler. BTR01-Tuğrul, 1.5 Adana Temren’in yeniden doğuşunun ve yeni çağa yükselişinin sembolüdür.
+              </p>
+            </div>
+            <img
+              src={`${base}images/2026-2027/marka/tugrul-kusu.webp`}
+              alt="Tuğrul Kuşu Sembolü"
+              className="tugrul-bird-emblem"
+              decoding="async"
+            />
           </div>
 
           <div className="season-specs mt-48">

@@ -28,21 +28,21 @@ const content = {
   ],
   heroBadge: 'MOTORSPORLARI & İLERİ ARAÇ MÜHENDİSLİĞİ',
   heroSub:
-    'Çukurova’daki atölyemizden motorsporları ve Formula Student pistlerine. Yeni sistem, yeni yapılanma, tek hedef: göklere yükselmek.',
+    'Köklerimiz geçmişte, aklımız mühendislikte, istikametimiz gelecekte. Bir isimden fazlası: bir karakter, bir kültür, bir istikamet.',
   heroCta1: 'ARAÇLARIMIZ →',
   heroCta2: 'HİKAYEMİZ',
-  carLabel: '// 2026–2027 · BTR01-TUĞRUL',
+  carLabel: '// 2026–2027 · REBORN BY DESIGN · BTR01-TUĞRUL',
   carHeadingLine1: 'Kozayı Kırdık.',
   carHeadingLine2: 'Göklere Yükseliyoruz.',
   carDesc:
-    'BAF01-Koza ile attığımız ilk adımı BAF02-Metamorf ile büyük bir dönüşüme taşıdık. Yenilenen kimliğimiz 1.5 Adana Temren ve yeniden doğuşumuzun simgesi BTR01-Tuğrul ile yeni bir çağ başlıyor.',
+    'Bir kozanın sınırlarına bir gökyüzü sığdıramazdık. Dönüşüm bir süreçti; yeniden doğuş ise bir karar. Yenilenen kimliğimiz 1.5 Adana Temren ve yeniden doğuşumuzun simgesi BTR01-Tuğrul ile yeni bir standart başlıyor.',
   carCtaPrimary: 'BTR01-TUĞRUL’U İNCELE →',
   carCtaSecondary: 'TÜM ARAÇLAR',
-  fsLabel: '// FORMULA STUDENT & MOTORSPORLARI',
-  fsHeadingPrefix: 'Mühendisliğin Yarış Pistindeki ',
-  fsHeadingAccent: 'Sınavı',
+  fsLabel: '// KARAKTERİMİZ · OPEX & MOTORSPORLARI',
+  fsHeadingPrefix: 'Bir Sahaya Değil, Bir ',
+  fsHeadingAccent: 'Felsefeye Aidiz',
   fsDesc:
-    'Formula Student, dünya genelinde üniversite öğrencilerinin tek kişilik yarış araçları tasarladığı, ürettiği ve yarıştırdığı uluslararası bir mühendislik yarışmasıdır. 1.5 Adana Temren olarak artık yalnızca bir Formula Student takımı değil; vizyonunda Formula Student’ın da güçlü bir yeri olan bir motorsporları takımı olarak yola devam ediyoruz.',
+    'Formula Student ana rekabet alanımız; ancak bizi tanımlayan şey pist değil, motorsporlarının karakteridir. Performans, hassasiyet, verimlilik ve sürekli gelişimi operasyonel mükemmellik (OpEx) kültürüyle birleştiren çok disiplinli bir mühendislik ve teknoloji takımıyız.',
   captainsLabel: '// 2026–2027 TAKIM KAPTANLARI',
   captainsCta: 'BÜTÜN TAKIMI GÖR →',
 }

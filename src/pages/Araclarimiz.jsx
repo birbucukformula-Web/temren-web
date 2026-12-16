@@ -15,7 +15,7 @@ export default function Araclarimiz() {
             KOZADAN YÜKSELİŞE<br /><span className="text-red">ARAÇLARIMIZ</span>
           </h1>
           <p className="text-secondary araclar-manifesto reveal reveal-delay-2">
-            Bir dönemi kapatıyor, kendi irademizle tasarladığımız yeni bir çağı başlatıyoruz. 1.5 Adana Formula Takımı olarak <strong>BAF01-KOZA</strong> ile attığımız ilk adımı, <strong>BAF02-METAMORF</strong> sürecinde mühendislik kültürümüzü ve organizasyonumuzu baştan kuran büyük bir dönüşüme taşıdık. Metamorfoz sezonunun ardından bugün o kozayı kırıyor; artık yalnızca bir Formula Student takımı değil, vizyonunda Formula Student’ın da güçlü bir yeri olan bir motorsporları takımı olarak yola devam ediyoruz. Yenilenen kimliğimiz <strong>1.5 Adana Temren</strong> ve yeniden doğuşumuzun simgesi <strong>BTR01-TUĞRUL</strong> ile yükselme zamanı.
+            <strong>Koza kırıldı. Metamorfoz tamamlandı. Yeniden doğduk.</strong> Bir kozanın sınırlarına, bir gökyüzü sığdıramazdık. 1.5 Adana Formula Takımı olarak <strong>BAF01-KOZA</strong> ile attığımız ilk adımı, <strong>BAF02-METAMORF</strong> sürecinde mühendislik kültürümüzü ve sistemimizi yeniden tasarlayan büyük bir dönüşüme taşıdık. Bugün yenilenen kimliğimiz <strong>1.5 Adana Temren</strong> ve yeniden doğuşumuzun simgesi <strong>BTR01-TUĞRUL</strong> ile yeni bir standart kuruyoruz.
           </p>
 
           <div className="araclar-cards-grid reveal reveal-delay-3">
@@ -41,10 +41,10 @@ export default function Araclarimiz() {
                 </div>
               </div>
               <div className="arac-card-body">
-                <span className="arac-card-era">1.5 ADANA TEMREN · YENİDEN DOĞUŞ</span>
+                <span className="arac-card-era">CHAPTER III · THE ASCENT · YENİDEN DOĞUŞ</span>
                 <h3>BTR01-<span className="text-red">TUĞRUL</span></h3>
                 <p>
-                  Kozayı kırıp göklere yükselişimizin ve yeni yapılanmamızın simgesi. Yeniden doğuşumuz sonrasındaki ilk büyük eserimiz.
+                  Bir kozanın sınırlarına bir gökyüzü sığdıramazdık. Yeniden doğuşumuz sonrasındaki ilk büyük eserimiz — onunla göklere yükseleceğiz.
                 </p>
                 <span className="arac-card-cta">DETAYLARI İNCELE →</span>
               </div>
@@ -62,10 +62,10 @@ export default function Araclarimiz() {
                 />
               </div>
               <div className="arac-card-body">
-                <span className="arac-card-era">METAMORFOZ SEZONU · E01</span>
+                <span className="arac-card-era">CHAPTER II · METAMORPHOSIS · E01</span>
                 <h3>BAF02-<span className="text-red">METAMORF</span></h3>
                 <p>
-                  Mühendislik kültürümüzü ve organizasyonumuzu baştan kuran, 80 kW elektrikli güç ünitesi ve aerodinamik paketiyle dönüşüm aracımız.
+                  O sezonun asıl anlamı bir araçtan fazlası oldu: 80 kW elektrikli güç ünitesi ve aerodinamik paketiyle mühendislik kültürümüzü baştan kurduk.
                 </p>
                 <span className="arac-card-cta">ARACI İNCELE →</span>
               </div>
@@ -82,10 +82,10 @@ export default function Araclarimiz() {
                 />
               </div>
               <div className="arac-card-body">
-                <span className="arac-card-era">İLK ADIM · BAŞLANGIÇ</span>
+                <span className="arac-card-era">CHAPTER I · THE COCOON · İLK ADIM</span>
                 <h3>BAF01-<span className="text-red">KOZA</span></h3>
                 <p>
-                  Hayalimizi asfalta indirdiğimiz, 20 kW elektrik motorlu ilk göz ağrımız ve geleceğimizin temeli.
+                  Koza bir başlangıçtı, sınırlarımız değil. 20 kW elektrik motorlu ilk göz ağrımız, ilk kimliğimiz ve geleceğimizin temeli.
                 </p>
                 <span className="arac-card-cta">ARACI İNCELE →</span>
               </div>

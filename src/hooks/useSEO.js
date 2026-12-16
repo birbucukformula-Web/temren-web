@@ -21,15 +21,15 @@ const ROUTE_SEO = {
   },
   '/hakkimizda': {
     tr: {
-      title: 'Biz Kimiz? | 1.5 Adana Temren',
+      title: 'Biz Kimiz? | Bir İsimden Fazlası — 1.5 Adana Temren',
       description:
-        'Çukurova Üniversitesi öğrencilerinin kurduğu 1.5 Adana Temren motorsporları ve Formula Student takımının hikâyesi, atölyesi, vizyonu ve mühendislik kültürü.',
+        '1.5 Adana Temren’in dönüşüm hikâyesi, Temren isminin kökeni, Operasyonel Mükemmellik (OpEx) kültürü, atölyesi ve maskotu oklu kirpi.',
       crumb: 'Biz Kimiz?',
     },
     en: {
-      title: 'Who Are We? | 1.5 Adana Temren',
+      title: 'Who Are We? | More Than a Name — 1.5 Adana Temren',
       description:
-        'Discover the story, workshop, vision, and engineering culture of 1.5 Adana Temren, Çukurova University’s Motorsport & Formula Student team.',
+        'Discover 1.5 Adana Temren’s rebirth story, the origin of the name Temren, Operational Excellence (OpEx) culture, workshop, and porcupine mascot.',
       crumb: 'Who Are We?',
     },
   },

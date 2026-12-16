@@ -31,9 +31,12 @@ export default function Arac2026Eng() {
           <Link to="/araclarimiz" className="season-back-link">← BACK TO VEHICLES</Link>
 
           <div className="season-title-box reveal">
-            <p className="section-label">// 2025–2026 SEASON · METAMORPHOSIS</p>
+            <p className="section-label">// CHAPTER II · METAMORPHOSIS · 2025–2026</p>
             <h2>BAF02-<span className="text-red">METAMORF</span></h2>
-            <p className="season-subtitle-tag">E01 · 1.5 ADANA FORMULA STUDENT</p>
+            <p className="season-subtitle-tag">THE GREAT TRANSFORMATION · E01 · 1.5 ADANA FORMULA STUDENT</p>
+            <blockquote className="vehicle-chapter-quote">
+              “The true meaning of that season became far more than a car — <span>our greatest design project was ourselves.</span>”
+            </blockquote>
           </div>
 
           <div className="season-main-img reveal reveal-delay-1">

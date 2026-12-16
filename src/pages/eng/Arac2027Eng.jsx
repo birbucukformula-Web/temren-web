@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import '../Araclarimiz.css'
 
+const base = import.meta.env.BASE_URL
+
 const highlights2027 = [
   { key: 'Vehicle Code', value: 'BTR01-TUĞRUL' },
   { key: 'Season', value: '2026–2027' },
@@ -16,9 +18,12 @@ export default function Arac2027Eng() {
           <Link to="/araclarimiz" className="season-back-link">← BACK TO VEHICLES</Link>
 
           <div className="season-title-box reveal">
-            <p className="section-label">// 2026–2027 SEASON · THE ASCENT</p>
+            <p className="section-label">// CHAPTER III · THE ASCENT · 2026–2027</p>
             <h2>BTR01-<span className="text-red">TUĞRUL</span></h2>
-            <p className="season-subtitle-tag">THE SYMBOL OF REBIRTH · 1.5 ADANA TEMREN</p>
+            <p className="season-subtitle-tag">REBORN BY DESIGN · THE SYMBOL OF REBIRTH · 1.5 ADANA TEMREN</p>
+            <blockquote className="vehicle-chapter-quote">
+              “Transformation was a process; <span>rebirth was a choice.</span> A cocoon could never contain a whole sky.”
+            </blockquote>
           </div>
 
           <div className="season-main-img is-assembly-placeholder reveal reveal-delay-1">
@@ -74,11 +79,19 @@ export default function Arac2027Eng() {
             </p>
           </div>
 
-          <div className="tugrul-myth-note reveal reveal-delay-2">
-            <div className="tugrul-myth-note-title">// TUĞRUL BIRD NOTE</div>
-            <p>
-              In Turkic mythology, the Tuğrul bird symbolizes rebirth and immortality. BTR01-Tuğrul stands as the emblem of 1.5 Adana Temren’s rebirth and ascent into a new era.
-            </p>
+          <div className="tugrul-myth-note tugrul-myth-note--emblem reveal reveal-delay-2">
+            <div className="tugrul-myth-note-body">
+              <div className="tugrul-myth-note-title">// TUĞRUL BIRD NOTE · THE SYMBOL OF REBIRTH</div>
+              <p>
+                In Turkic mythology, the Tuğrul bird symbolizes rebirth and immortality. BTR01-Tuğrul stands as the emblem of 1.5 Adana Temren’s rebirth and ascent into a new era.
+              </p>
+            </div>
+            <img
+              src={`${base}images/2026-2027/marka/tugrul-kusu.webp`}
+              alt="Tuğrul Bird Emblem"
+              className="tugrul-bird-emblem"
+              decoding="async"
+            />
           </div>
 
           <div className="season-specs mt-48">
